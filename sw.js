@@ -8,7 +8,7 @@ const CACHE_VERSION = 'v1';
 const CACHE = `gira-la-ruota-${CACHE_VERSION}`;
 
 const CORE = [
-  './', 'index.html', 'style.css', 'fonts.css', 'manifest.json',
+  './', 'index.html', 'gira-editor.html', 'style.css', 'fonts.css', 'manifest.json',
   'js/main.js', 'js/game.js', 'js/ui.js', 'js/state.js', 'js/constants.js', 'js/utils.js',
   'js/board-logic.js', 'js/rules.js', 'js/timer.js', 'js/wheel.js', 'js/wheel-math.js',
   'js/audio.js', 'js/storage.js', 'js/fallback.js',

@@ -901,6 +901,10 @@ body::before {
 }
 .btn-secondary:hover { border-color:var(--gold); color:var(--gold); background:rgba(255,215,0,0.08); }
 
+/* Link all'editor delle frasi (schermata partita e concorrenti) */
+.btn-editor { align-self:center; margin-top:6px; text-decoration:none; display:inline-flex; align-items:center; gap:0.5em; font-size:1.05rem; }
+.btn-editor i { color:var(--gold); }
+
 /* Partita salvata */
 .resume-box {
   width:100%; max-width:800px; margin-bottom:14px;

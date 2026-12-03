@@ -58,7 +58,7 @@ Le **consonanti** si possono chiamare anche con la tastiera del dispositivo, dop
 * **Installabile e offline (PWA)**: `manifest.json` + service worker; dopo la prima visita il gioco funziona anche senza rete e si può installare dal browser.
 * **Avviso se il caricamento delle frasi fallisce**: se i file in `datas/` non si leggono, il gioco usa un set integrato (`js/fallback.js`) e lo segnala con un avviso visibile.
 * **Gestione Dinamica dei Giocatori**: da 2 a 6 partecipanti con tabellone dei punteggi aggiornato in tempo reale (i nomi sono sempre mostrati come testo, nessun HTML).
-* **Editor di Frasi**: il file autonomo `gira-editor.html` permette di creare e modificare le frasi delle partite, salvandole in formato JSON (l'editor integrato nell'applicazione è stato rimosso: resta solo questo).
+* **Editor di Frasi**: il file autonomo `gira-editor.html` permette di creare e modificare le frasi delle partite, salvandole in formato JSON (l'editor integrato nell'applicazione è stato rimosso: resta solo questo). Dalla schermata «Partita e concorrenti» il pulsante **EDITOR DELLE FRASI** (icona `fa-pen-to-square`) lo apre in una nuova scheda, così la partita in corso o da avviare resta aperta; l'editor è incluso anche nella cache offline.
 * **Icone Font Awesome**: pulsanti, popup, avvisi e podio usano le icone di [Font Awesome Free](https://fontawesome.com/icons) (stile Solid), incluse in `fontawesome/` e quindi funzionanti anche offline. Per aggiungerne o cambiarne una: `<i class="fa-solid fa-nome-icona"></i>` in HTML, oppure `faIcon('fa-nome-icona')` / `toast(msg, 'fa-nome-icona')` nei moduli `js/ui.js` e `js/game.js`.
 
 ---
@@ -118,7 +118,7 @@ Le **consonanti** si possono chiamare anche con la tastiera del dispositivo, dop
 
 ### Aggiungere una partita
 
-1. Crea il file delle frasi con `gira-editor.html` (si apre direttamente nel browser) e salvalo in `datas/`.
+1. Crea il file delle frasi con l'editor: dal pulsante **EDITOR DELLE FRASI** nella schermata «Partita e concorrenti», oppure aprendo direttamente `gira-editor.html` nel browser. Poi salvalo in `datas/`.
 2. Aggiungi il nome del file a `datas/index.json`, così compare nel menù «Seleziona la partita».
 
 ### Service worker e cache
