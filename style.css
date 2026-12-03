@@ -57,9 +57,8 @@ body::before {
   background: radial-gradient(ellipse 90% 70% at 50% 40%, #1b2c80 0%, #0a0e30 55%, #000 100%);
   cursor:pointer;
 }
-#screen-logo::after {
-  content:'★ CLICCA PER INIZIARE ★';
-  position:absolute; bottom:60px;
+#screen-logo .logo-cta {
+  position:absolute; bottom:60px; left:0; right:0; text-align:center;
   font-family:'Bebas Neue', cursive;
   font-size:1.15rem; letter-spacing:8px;
   color:rgba(255,215,0,0.55);
@@ -696,6 +695,20 @@ body::before {
   color:var(--navy); border:none; border-radius:50px; cursor:pointer; transition:all 0.2s;
 }
 .btn-ok:hover { transform:scale(1.06); }
+
+/* ============================================================
+   ICONE — Font Awesome Free (Solid), ospitato in /fontawesome
+   ============================================================ */
+.logo-cta i { font-size:0.8em; margin:0 0.5em; }
+.btn-spin i, .btn-solve i { margin-right:0.45em; }
+.btn-yes i, .btn-no i { margin-left:0.35em; font-size:0.85em; }
+.modal-icon i { color:var(--gold); filter:drop-shadow(0 0 14px rgba(255,215,0,0.45)); }
+.modal-icon { letter-spacing:0; }
+.modal-icon i + i { margin-left:0.06em; }
+.modal-icon .fa-skull { color:#FF6B6B; filter:drop-shadow(0 0 14px rgba(255,107,107,0.5)); }
+.modal-icon .fa-people-arrows { color:var(--blue-glow); filter:drop-shadow(0 0 14px rgba(41,121,255,0.55)); }
+.winner-crown i { color:var(--gold); }
+.toast i { margin-right:0.55em; }
 
 /* ============================================================
    TOAST

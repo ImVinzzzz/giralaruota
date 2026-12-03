@@ -45,6 +45,7 @@ Per mantenere il gioco dinamico, ogni concorrente ha **60 secondi** per decidere
 * **Timer di Turno**: 60 secondi per scegliere l'azione, con barra colorata e passaggio automatico della mano allo scadere.
 * **Popup Soluzione Non Invasivo**: finestra compatta ancorata in basso, senza sfocatura dello sfondo, così il tabellone con le lettere scoperte resta sempre visibile.
 * **Gestione Dinamica dei Giocatori**: Supporto flessibile per un numero di partecipanti variabile da 2 a 6 con tabellone dei punteggi aggiornato in tempo reale.
+* **Icone Font Awesome**: pulsanti, popup, avvisi e podio usano le icone di [Font Awesome Free](https://fontawesome.com/icons) (stile Solid), incluse in `fontawesome/` e quindi funzionanti anche offline. Per aggiungerne o cambiarne una: `<i class="fa-solid fa-nome-icona"></i>` in HTML, oppure `faIcon('fa-nome-icona')` / `toast(msg, 'fa-nome-icona')` in `script.js`.
 * **Audio ed Effetti Sonori**: Feedback sonoro per risposte corrette (`ok.mp3`), risposte errate (`ko.mp3`), cambio manche, perdita del turno e vittoria finale.
 
 ---
@@ -61,6 +62,10 @@ Per mantenere il gioco dinamico, ogni concorrente ha **60 secondi** per decidere
 ├── script.js            # Logica di gioco in JavaScript Vanilla
 ├── style.css            # Stili grafici, animazioni e layout responsive
 ├── ANALISI_PROGETTO.md  # Analisi del progetto, funzionalità e consigli di ottimizzazione
+├── fontawesome/         # Font Awesome Free 7.3.1 (solo stile Solid), ospitato in locale
+│   ├── css/             # fontawesome.min.css + solid.min.css
+│   ├── webfonts/        # fa-solid-900.woff2
+│   └── LICENSE.txt      # Licenze (icone CC BY 4.0, font SIL OFL 1.1, codice MIT)
 ├── icona.png            # Icona dell'applicazione
 ├── logo_*.png           # Asset grafici e loghi in varie dimensioni
 └── *.mp3                # Effetti sonori di gioco (ok, ko, passa, perde, ecc.)

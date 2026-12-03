@@ -152,7 +152,7 @@ function onTurnTimeout() {
   if (G.phase !== 'spin' || G.spinning) return;
   playSound('passa');
   nextPlayer();   // riavvia il timer per il giocatore successivo
-  toast(`⏱ Tempo scaduto! Tocca a ${G.players[G.curPlayer].name}`);
+  toast(`Tempo scaduto! Tocca a ${G.players[G.curPlayer].name}`, 'fa-stopwatch');
 }
 
 /* ────────────────────────────────────────────────────────────
@@ -574,7 +574,7 @@ function handleVowel(letter) {
   if (count > 0) {
     playSound('ok');
     if (btn) btn.classList.add('found');
-    toast(`Vocale "${letter}": ${count} trovata/e  (−500 pt) 🎉`);
+    toast(`Vocale "${letter}": ${count} trovata/e  (−500 pt)`, 'fa-champagne-glasses');
     if (allRevealed()) { setTimeout(()=>boardSolved(G.curPlayer), 700); return; }
     // Buying a vowel ends the action; back to spin
     G.phase='spin'; G.spinResult=null;
@@ -609,7 +609,7 @@ function handleLetter(letter) {
     btn.classList.add('found');
     if (G.phase === 'raddoppia') {
       G.players[G.curPlayer].roundScore *= 2;
-      toast(`${count} lettera/e trovata/e — PUNTEGGIO RADDOPPIATO! 🎉`);
+      toast(`${count} lettera/e trovata/e — PUNTEGGIO RADDOPPIATO!`, 'fa-champagne-glasses');
     } else {
       const pts = count * G.spinResult.value;
       G.players[G.curPlayer].roundScore += pts;
@@ -841,17 +841,17 @@ function onSpinDone(idx) {
     toast(`${seg.value} punti! Chiama una lettera.`);
   } else if (seg.type==='passamano') {
     playSound('passa');
-    showEvent('🔄','PASSAMANO!','Il turno passa al prossimo concorrente.', ()=>nextPlayer());
+    showEvent(faIcon('fa-people-arrows'),'PASSAMANO!','Il turno passa al prossimo concorrente.', ()=>nextPlayer());
   } else if (seg.type==='perdetutto') {
     playSound('perde');
     const name = G.players[G.curPlayer].name;
-    showEvent('💀','PERDE TUTTO!',`${name} perde i punti della manche in corso!`, ()=>{
+    showEvent(faIcon('fa-skull'),'PERDE TUTTO!',`${name} perde i punti della manche in corso!`, ()=>{
       G.players[G.curPlayer].roundScore = 0;
       renderScores(); nextPlayer();
     });
   } else if (seg.type==='raddoppia') {
     G.phase='raddoppia';
-    showEvent('✖️2','RADDOPPIA!',
+    showEvent(faIcon('fa-xmark fa-width-auto') + faIcon('fa-2 fa-width-auto'),'RADDOPPIA!',
       'Chiama una lettera: se è presente, il tuo punteggio di manche si raddoppia!',
       ()=>{ syncKeyboard(); }
     );
@@ -900,7 +900,7 @@ function boardSolved(winIdx) {
   const awardedRoundScore = Math.max(w.roundScore, MIN_WIN_ROUND_SCORE);
   w.totalScore += awardedRoundScore;
   renderScores();
-  showWin('🏆',
+  showWin(faIcon('fa-trophy'),
     `${w.name} VINCE LA MANCHE!`,
     `Manche: ${fmt(awardedRoundScore)} pt  ·  Totale: ${fmt(w.totalScore)} pt`,
     ()=>{
@@ -976,7 +976,7 @@ function showPodium() {
     div.style.animationDelay=`${di*0.18}s`;
     const blockContent = pc===1
       ? `<div class="winner-card">
-          <div class="winner-crown">👑</div>
+          <div class="winner-crown"><i class="fa-solid fa-crown"></i></div>
           <div class="winner-name">${String(p.name).toUpperCase()}</div>
           <div class="winner-score">${fmt(p.totalScore)}</div>
         </div>`
@@ -1003,7 +1003,7 @@ function showPodium() {
    EVENT MODAL
    ──────────────────────────────────────────────────────────── */
 function showEvent(icon, title, sub, cb) {
-  document.getElementById('ev-icon').textContent = icon;
+  document.getElementById('ev-icon').innerHTML = icon; // solo markup icona FA generato da faIcon()
   document.getElementById('ev-title').textContent= title;
   document.getElementById('ev-sub').textContent  = sub;
   G.evCallback = cb;
@@ -1016,7 +1016,7 @@ function closeEventModal() {
 
 /* Win announcement — small modal at bottom */
 function showWin(icon, title, sub, cb) {
-  document.getElementById('win-icon').textContent  = icon;
+  document.getElementById('win-icon').innerHTML  = icon; // solo markup icona FA generato da faIcon()
   document.getElementById('win-title').textContent = title;
   document.getElementById('win-sub').textContent   = sub;
   G.evCallback = cb;
@@ -1031,9 +1031,20 @@ function closeWinModal() {
    TOAST
    ──────────────────────────────────────────────────────────── */
 let toastTm;
-function toast(msg) {
+/* Icona Font Awesome (Solid) come markup HTML. Usare SOLO con nomi di classe costanti. */
+function faIcon(name) { return `<i class="fa-solid ${name}"></i>`; }
+
+/* Toast con icona opzionale (il messaggio resta testo puro: sicuro con i nomi dei giocatori) */
+function toast(msg, icon) {
   const el = document.getElementById('toast');
-  el.textContent=msg; el.classList.add('on');
+  el.textContent = '';
+  if (icon) {
+    const i = document.createElement('i');
+    i.className = 'fa-solid ' + icon;
+    el.appendChild(i);
+  }
+  el.appendChild(document.createTextNode(msg));
+  el.classList.add('on');
   clearTimeout(toastTm);
   toastTm=setTimeout(()=>el.classList.remove('on'), 2800);
 }

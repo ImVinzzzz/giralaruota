@@ -6,6 +6,8 @@
      <title>Gira la Ruota</title>
      <link rel="website icon" type="png" href="icona.png">
      <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="fontawesome/css/fontawesome.min.css">
+     <link rel="stylesheet" href="fontawesome/css/solid.min.css">
      <link rel="stylesheet" href="style.css">
      <script src="script.js" defer></script>
 </head>
@@ -23,6 +25,7 @@
        <img src="logo_big.png" style="max-width:90%;max-height:90%">
     <div class="logo-tagline">PERCHÉ OGNI LETTERA CONTA</div>
   </div>
+  <div class="logo-cta"><i class="fa-solid fa-star"></i> CLICCA PER INIZIARE <i class="fa-solid fa-star"></i></div>
 </div>
 
 <!-- ════════════════════════════════════════════
@@ -102,7 +105,7 @@
     <!-- LEFT: WHEEL -->
     <div class="wheel-panel">
       <canvas id="wheel-canvas" width="248" height="248"></canvas>
-      <button class="btn-spin" id="btn-spin" onclick="spinWheel()">🎰 GIRA!</button>
+      <button class="btn-spin" id="btn-spin" onclick="spinWheel()"><i class="fa-solid fa-arrows-spin"></i> GIRA!</button>
       <div class="result-box">
         <div class="result-lbl">RISULTATO</div>
         <div class="result-val" id="result-val">—</div>
@@ -113,7 +116,7 @@
         <div class="vowel-cost-lbl">– 500 PUNTI –</div>
         <div class="vowel-row" id="vowel-row"></div>
       </div>
-      <button class="btn-solve" onclick="promptSolve()">💡 SOLUZIONE</button>
+      <button class="btn-solve" onclick="promptSolve()"><i class="fa-solid fa-lightbulb"></i> SOLUZIONE</button>
     </div>
 
     <!-- CENTER: BOARD + KEYBOARD -->
@@ -173,14 +176,14 @@
 <!-- Popup compatto in basso: lo sfondo NON viene sfocato, il tabellone resta visibile -->
 <div class="overlay overlay-solve" id="modal-solve">
   <div class="modal modal-solve">
-    <div class="modal-icon">💡</div>
+    <div class="modal-icon"><i class="fa-solid fa-lightbulb"></i></div>
     <div class="modal-solve-text">
       <div class="modal-title">SOLUZIONE</div>
       <div class="modal-sub" id="solve-sub">La soluzione è corretta?</div>
     </div>
     <div class="modal-btns">
-      <button class="btn-yes" onclick="resolveSolve(true)">SÌ ✓</button>
-      <button class="btn-no"  onclick="resolveSolve(false)">NO ✗</button>
+      <button class="btn-yes" onclick="resolveSolve(true)">SÌ <i class="fa-solid fa-check"></i></button>
+      <button class="btn-no"  onclick="resolveSolve(false)">NO <i class="fa-solid fa-xmark"></i></button>
     </div>
   </div>
 </div>
@@ -188,7 +191,7 @@
 <!-- Event (Passamano / Perde tutto / Raddoppia) -->
 <div class="overlay" id="modal-event">
   <div class="modal">
-    <div class="modal-icon" id="ev-icon">🔄</div>
+    <div class="modal-icon" id="ev-icon"><i class="fa-solid fa-people-arrows"></i></div>
     <div class="modal-title" id="ev-title">PASSAMANO!</div>
     <div class="modal-sub"   id="ev-sub">Il turno passa al prossimo concorrente</div>
     <div class="modal-btns">
@@ -200,7 +203,7 @@
 <!-- Win announcement — small, bottom of screen -->
 <div class="overlay-bottom" id="modal-win">
   <div class="modal-sm">
-    <div class="modal-icon" id="win-icon">🏆</div>
+    <div class="modal-icon" id="win-icon"><i class="fa-solid fa-trophy"></i></div>
     <div class="modal-title" id="win-title">VINCE LA MANCHE!</div>
     <div class="modal-sub"   id="win-sub">Ottimo!</div>
     <div class="modal-btns">
