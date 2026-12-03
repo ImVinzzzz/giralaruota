@@ -331,6 +331,33 @@ body::before {
 }
 .turn-banner span { color:var(--gold); font-size:1.35rem; text-shadow:var(--shadow-gold); }
 
+/* TURN TIMER (60 s) */
+.turn-timer {
+  display:flex; align-items:center; gap:12px;
+  width:min(440px, 80%);
+  transition:opacity 0.3s;
+}
+.turn-timer.idle { opacity:0.35; }
+.turn-timer-track {
+  flex:1; height:12px; border-radius:8px; overflow:hidden;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,215,0,0.3);
+}
+.turn-timer-bar {
+  height:100%; width:100%; border-radius:8px;
+  background:linear-gradient(90deg, var(--gold-dim), var(--gold));
+  transition:width 0.2s linear, background 0.3s;
+}
+.turn-timer-val {
+  font-family:'Bebas Neue',cursive; font-size:1.7rem; letter-spacing:2px;
+  min-width:2.4ch; text-align:right; color:var(--gold); line-height:1;
+}
+.turn-timer.warn .turn-timer-bar { background:linear-gradient(90deg,#E65100,#FFA726); }
+.turn-timer.warn .turn-timer-val { color:#FFA726; }
+.turn-timer.danger .turn-timer-bar { background:linear-gradient(90deg,#B71C1C,#EF5350); }
+.turn-timer.danger .turn-timer-val { color:#EF5350; animation:timer-pulse 0.8s ease-in-out infinite; }
+@keyframes timer-pulse { 50% { transform:scale(1.18); } }
+
 /* BOARD GRID */
 .board-grid {
   display:grid;
@@ -638,6 +665,31 @@ body::before {
   color:#fff; border:none; border-radius:50px; cursor:pointer; transition:all 0.2s;
 }
 .btn-yes:hover,.btn-no:hover { transform:scale(1.06); }
+
+/* Popup SOLUZIONE: compatto, in basso, senza sfocatura né oscuramento.
+   L'overlay resta a schermo intero (trasparente) per bloccare i click sul gioco. */
+.overlay-solve {
+  background:transparent;
+  backdrop-filter:none;
+  align-items:flex-end;
+  padding-bottom:16px;
+}
+.modal-solve {
+  display:flex; align-items:center; gap:22px;
+  padding:12px 28px; width:auto; max-width:min(760px, 94%);
+  text-align:left;
+  box-shadow:0 -4px 40px rgba(255,215,0,0.25), 0 8px 32px rgba(0,0,0,0.7);
+  animation:modal-bottom-in 0.35s cubic-bezier(.22,1,.36,1);
+}
+.modal-solve .modal-icon  { font-size:2.3rem; margin:0; }
+.modal-solve .modal-title { font-size:1.55rem; margin:0 0 2px; }
+.modal-solve .modal-sub   { font-size:0.95rem; margin:0; }
+.modal-solve .modal-btns  { margin-left:auto; flex-shrink:0; }
+.modal-solve .btn-yes, .modal-solve .btn-no { padding:8px 28px; font-size:1.2rem; }
+@media (max-width: 700px) {
+  .modal-solve { flex-wrap:wrap; justify-content:center; text-align:center; gap:8px 14px; padding:10px 14px; }
+  .modal-solve .modal-btns { margin-left:0; }
+}
 .btn-ok {
   padding:12px 52px; font-family:'Bebas Neue',cursive; font-size:1.4rem; letter-spacing:3px;
   background:linear-gradient(135deg,var(--gold),var(--gold-dark));

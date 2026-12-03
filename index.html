@@ -119,6 +119,11 @@
     <!-- CENTER: BOARD + KEYBOARD -->
     <div class="center-panel">
       <div class="turn-banner">Turno di:&nbsp;<span id="turn-name">—</span></div>
+      <!-- Timer di turno: 60 secondi per scegliere (gira / vocale / soluzione) -->
+      <div class="turn-timer idle" id="turn-timer" aria-live="off">
+        <div class="turn-timer-track"><div class="turn-timer-bar" id="turn-timer-bar"></div></div>
+        <span class="turn-timer-val" id="turn-timer-val">—</span>
+      </div>
       <div class="board-grid" id="board-grid"></div>
       <div class="keyboard" id="keyboard"></div>
     </div>
@@ -165,11 +170,14 @@
      MODALS
      ════════════════════════════════════════════ -->
 <!-- Solve -->
-<div class="overlay" id="modal-solve">
-  <div class="modal">
+<!-- Popup compatto in basso: lo sfondo NON viene sfocato, il tabellone resta visibile -->
+<div class="overlay overlay-solve" id="modal-solve">
+  <div class="modal modal-solve">
     <div class="modal-icon">💡</div>
-    <div class="modal-title">SOLUZIONE</div>
-    <div class="modal-sub" id="solve-sub">La soluzione è corretta?</div>
+    <div class="modal-solve-text">
+      <div class="modal-title">SOLUZIONE</div>
+      <div class="modal-sub" id="solve-sub">La soluzione è corretta?</div>
+    </div>
     <div class="modal-btns">
       <button class="btn-yes" onclick="resolveSolve(true)">SÌ ✓</button>
       <button class="btn-no"  onclick="resolveSolve(false)">NO ✗</button>

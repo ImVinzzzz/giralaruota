@@ -4,6 +4,9 @@
 const VOWELS      = new Set(['A','E','I','O','U']);
 const VOWEL_COST  = 500;
 const MIN_WIN_ROUND_SCORE = 1000;
+const TURN_TIME   = 60;   // secondi a disposizione per scegliere: gira / vocale / soluzione
+const TIMER_WARN  = 20;   // sotto questa soglia la barra diventa arancione
+const TIMER_DANGER = 10;  // sotto questa soglia la barra diventa rossa e pulsa
 
 const AUDIO = {
   ok: new Audio('ok.mp3'),
@@ -97,6 +100,60 @@ const G = {
   boardsMeta:     null,
   editorBoards:   [],
 };
+
+/* ────────────────────────────────────────────────────────────
+   TURN TIMER  (60 s per scegliere l'azione del turno)
+   Il timer corre solo mentre il giocatore deve scegliere cosa fare
+   (phase === 'spin'). Si ferma quando gira la ruota, compra una
+   vocale, apre la soluzione o deve chiamare una consonante; riparte
+   da 60 s ogni volta che si torna alla scelta o cambia il giocatore.
+   Allo scadere la mano passa al concorrente successivo.
+   ──────────────────────────────────────────────────────────── */
+let turnTimerId = null;
+let turnDeadline = 0;
+
+function startTurnTimer() {
+  stopTurnTimer();
+  turnDeadline = Date.now() + TURN_TIME * 1000;
+  renderTurnTimer();
+  turnTimerId = setInterval(tickTurnTimer, 200);
+}
+
+function stopTurnTimer() {
+  if (turnTimerId !== null) { clearInterval(turnTimerId); turnTimerId = null; }
+  const box = document.getElementById('turn-timer');
+  if (box) {
+    box.classList.remove('warn', 'danger');
+    box.classList.add('idle');
+    document.getElementById('turn-timer-val').textContent = '—';
+    document.getElementById('turn-timer-bar').style.width = '100%';
+  }
+}
+
+function renderTurnTimer() {
+  const box = document.getElementById('turn-timer');
+  if (!box) return;
+  const left = Math.max(0, Math.ceil((turnDeadline - Date.now()) / 1000));
+  const pct  = Math.max(0, Math.min(100, ((turnDeadline - Date.now()) / (TURN_TIME * 1000)) * 100));
+  box.classList.remove('idle');
+  box.classList.toggle('warn',   left <= TIMER_WARN && left > TIMER_DANGER);
+  box.classList.toggle('danger', left <= TIMER_DANGER);
+  document.getElementById('turn-timer-val').textContent = left;
+  document.getElementById('turn-timer-bar').style.width = pct + '%';
+}
+
+function tickTurnTimer() {
+  renderTurnTimer();
+  if (Date.now() >= turnDeadline) onTurnTimeout();
+}
+
+function onTurnTimeout() {
+  stopTurnTimer();
+  if (G.phase !== 'spin' || G.spinning) return;
+  playSound('passa');
+  nextPlayer();   // riavvia il timer per il giocatore successivo
+  toast(`⏱ Tempo scaduto! Tocca a ${G.players[G.curPlayer].name}`);
+}
 
 /* ────────────────────────────────────────────────────────────
    SCREEN SWITCH
@@ -333,6 +390,7 @@ function launchBoard() {
   drawWheel(G.wheelAngle);
 
   showScreen('screen-game');
+  startTurnTimer();
 }
 
 /* ────────────────────────────────────────────────────────────
@@ -503,6 +561,7 @@ function handleVowel(letter) {
     return;
   }
 
+  stopTurnTimer();
   p.roundScore -= VOWEL_COST;
   G.usedLetters.add(letter);
 
@@ -520,6 +579,7 @@ function handleVowel(letter) {
     // Buying a vowel ends the action; back to spin
     G.phase='spin'; G.spinResult=null;
     document.getElementById('result-val').textContent='—';
+    startTurnTimer();
   } else {
     playSound('ko');
     if (btn) btn.classList.add('miss');
@@ -560,6 +620,7 @@ function handleLetter(letter) {
     // Player can spin again
     G.phase='spin'; G.spinResult=null;
     document.getElementById('result-val').textContent='—';
+    startTurnTimer();
   } else {
     playSound('ko');
     btn.classList.add('miss');
@@ -695,6 +756,7 @@ function drawWheel(angleDeg) {
    ──────────────────────────────────────────────────────────── */
 function spinWheel() {
   if (G.spinning || G.phase!=='spin') return;
+  stopTurnTimer();
   G.spinning=true;
   syncKeyboard();
   document.getElementById('btn-spin').disabled=true;
@@ -804,12 +866,14 @@ function nextPlayer() {
   G.phase='spin'; G.spinResult=null;
   document.getElementById('result-val').textContent='—';
   renderScores(); syncKeyboard();
+  startTurnTimer();
 }
 
 /* ────────────────────────────────────────────────────────────
    SOLVE
    ──────────────────────────────────────────────────────────── */
 function promptSolve() {
+  stopTurnTimer();   // durante la soluzione il tempo è sospeso
   const name = G.players[G.curPlayer].name;
   document.getElementById('solve-sub').textContent = `${name} ha dato la soluzione. È corretta?`;
   document.getElementById('modal-solve').classList.add('on');
@@ -830,6 +894,7 @@ function resolveSolve(ok) {
    BOARD SOLVED
    ──────────────────────────────────────────────────────────── */
 function boardSolved(winIdx) {
+  stopTurnTimer();
   revealAll(); renderGrid(); spawnConfetti();
   const w = G.players[winIdx];
   const awardedRoundScore = Math.max(w.roundScore, MIN_WIN_ROUND_SCORE);
@@ -1003,6 +1068,7 @@ function resetResultUI() {
   document.getElementById('btn-spin').disabled=false;
 }
 function restartGame() {
+  stopTurnTimer();
   showScreen('screen-players');
   document.getElementById('player-count').value = '';
   updatePlayerInputs();
