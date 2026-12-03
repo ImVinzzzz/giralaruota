@@ -283,38 +283,52 @@ export function updateDots() {
 }
 
 /* ────────────────────────────  PODIO  ──────────────────────────── */
-/** ranked: [{ player, place, tied }] da rankPlayers(). Stessa posizione = stesso stile (1° = oro). */
+/** ranked: [{ player, place, tied }] da rankPlayers().
+ *  Stessa posizione = stessa riga e stesso stile (1° = oro). */
 export function renderPodium(ranked) {
   const stage = $('podium-stage');
   stage.innerHTML = '';
-  ranked.forEach(({ player: p, place: pc, tied }, di) => {
-    const name = escapeHtml(String(p.name).toUpperCase());
-    const div = document.createElement('div');
-    div.className = `p-place p-place-${pc}${tied ? ' p-tied' : ''} anim-up`;
-    div.style.animationDelay = `${di * 0.18}s`;
-    const badge = tied
-      ? `<div class="podium-tie-badge">EX AEQUO</div>`
-      : '';
-    const blockContent = pc === 1
-      ? `<div class="winner-card">
-          <div class="winner-crown">${faIcon('fa-crown')}</div>
-          <div class="winner-name">${name}</div>
-          <div class="winner-score">${fmt(p.totalScore)}</div>
-          ${badge}
-        </div>`
-      : `<div class="podium-mini-card">
-          <div class="podium-mini-accent"></div>
-          <div class="podium-mini-body">
-            <div class="podium-mini-name">${name}</div>
-            <div class="podium-mini-score">${fmt(p.totalScore)}</div>
-          </div>
-          ${badge}
-        </div>`;
-    div.innerHTML = `
-      <div class="p-name">${name}</div>
-      <div class="p-score">${fmt(p.totalScore)}</div>
-      <div class="p-block">${blockContent}</div>`;
-    stage.appendChild(div);
+  // una riga per posizione: i pari merito stanno affiancati
+  const rows = [];
+  ranked.forEach(r => {
+    const last = rows[rows.length - 1];
+    if (last && last[0].place === r.place) last.push(r); else rows.push([r]);
+  });
+  let di = 0;
+  rows.forEach(group => {
+    const row = document.createElement('div');
+    row.className = `p-row${group.length > 1 ? ' p-row-tied' : ''}`;
+    row.style.setProperty('--n', group.length);
+    group.forEach(({ player: p, place: pc, tied }) => {
+      const name = escapeHtml(String(p.name).toUpperCase());
+      const div = document.createElement('div');
+      div.className = `p-place p-place-${pc}${tied ? ' p-tied' : ''} anim-up`;
+      div.style.animationDelay = `${di++ * 0.18}s`;
+      const badge = tied
+        ? `<div class="podium-tie-badge">EX AEQUO</div>`
+        : '';
+      const blockContent = pc === 1
+        ? `<div class="winner-card">
+            <div class="winner-crown">${faIcon('fa-crown')}</div>
+            <div class="winner-name">${name}</div>
+            <div class="winner-score">${fmt(p.totalScore)}</div>
+            ${badge}
+          </div>`
+        : `<div class="podium-mini-card">
+            <div class="podium-mini-accent"></div>
+            <div class="podium-mini-body">
+              <div class="podium-mini-name">${name}</div>
+              <div class="podium-mini-score">${fmt(p.totalScore)}</div>
+            </div>
+            ${badge}
+          </div>`;
+      div.innerHTML = `
+        <div class="p-name">${name}</div>
+        <div class="p-score">${fmt(p.totalScore)}</div>
+        <div class="p-block">${blockContent}</div>`;
+      row.appendChild(div);
+    });
+    stage.appendChild(row);
   });
 }
 
