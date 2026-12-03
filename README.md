@@ -24,6 +24,7 @@ Un'applicazione web interattiva ispirata al celebre gioco televisivo **"La Ruota
 
 3. **Vittoria**:
    * Al termine di tutte le manche, il giocatore con il punteggio totale più alto viene proclamato vincitore della partita.
+   * **Ex aequo (pari merito)**: se due o più giocatori chiudono con lo stesso punteggio totale, ottengono la **stessa posizione** in classifica, **in qualsiasi posto** (non solo al primo). La posizione successiva salta tanti posti quanti sono i pari merito: ad esempio `1°, 1°, 3°` oppure `1°, 2°, 2°, 4°`. Chi è 1° a pari merito riceve comunque la scheda oro con la corona; ogni scheda in ex aequo mostra l'etichetta **EX AEQUO**.
 
 ### ⏱ Timer di turno
 
@@ -57,6 +58,7 @@ Le **consonanti** si possono chiamare anche con la tastiera del dispositivo, dop
 * **Accessibilità**: finestre con ruoli ARIA, focus gestito (Tab bloccato nel popup, Esc per chiudere), timer annunciato come `timer`, avvisi letti dagli screen reader, contrasti dei testi attenuati migliorati.
 * **Installabile e offline (PWA)**: `manifest.json` + service worker; dopo la prima visita il gioco funziona anche senza rete e si può installare dal browser.
 * **Avviso se il caricamento delle frasi fallisce**: se i file in `datas/` non si leggono, il gioco usa un set integrato (`js/fallback.js`) e lo segnala con un avviso visibile.
+* **Podio con ex aequo**: la classifica finale gestisce i pari punti in qualsiasi posizione (stessa posizione e stesso stile per i pari merito, etichetta *EX AEQUO*, posizione successiva saltata). La logica è nella funzione pura `rankPlayers()` di `js/rules.js`, coperta da test.
 * **Gestione Dinamica dei Giocatori**: da 2 a 6 partecipanti con tabellone dei punteggi aggiornato in tempo reale (i nomi sono sempre mostrati come testo, nessun HTML).
 * **Editor di Frasi**: il file autonomo `gira-editor.html` permette di creare e modificare le frasi delle partite, salvandole in formato JSON (l'editor integrato nell'applicazione è stato rimosso: resta solo questo). Dalla schermata «Partita e concorrenti» il pulsante **EDITOR DELLE FRASI** (icona `fa-pen-to-square`) lo apre in una nuova scheda, così la partita in corso o da avviare resta aperta; l'editor è incluso anche nella cache offline.
 * **Icone Font Awesome**: pulsanti, popup, avvisi e podio usano le icone di [Font Awesome Free](https://fontawesome.com/icons) (stile Solid), incluse in `fontawesome/` e quindi funzionanti anche offline. Per aggiungerne o cambiarne una: `<i class="fa-solid fa-nome-icona"></i>` in HTML, oppure `faIcon('fa-nome-icona')` / `toast(msg, 'fa-nome-icona')` nei moduli `js/ui.js` e `js/game.js`.
@@ -77,7 +79,7 @@ Le **consonanti** si possono chiamare anche con la tastiera del dispositivo, dop
 │   ├── state.js          # Stato condiviso della partita (G)
 │   ├── constants.js      # Costanti di gioco (tempi, costo vocale, griglia...)
 │   ├── timer.js          # Timer di turno (puro, testabile)
-│   ├── rules.js          # Regole dei punteggi (pure, testabili)
+│   ├── rules.js          # Regole dei punteggi e classifica con ex aequo (pure, testabili)
 │   ├── board-logic.js    # Costruzione e scoperta del tabellone (pura)
 │   ├── wheel.js          # Disegno e animazione della ruota (canvas)
 │   ├── wheel-math.js     # Calcolo dello spicchio d'arrivo (puro)
@@ -129,7 +131,7 @@ Il service worker usa **prima la rete** per codice e dati (html, js, css, json),
 
 ## ✅ Test
 
-* **Logica** (nessun browser): `npm test` — esegue con `node --test` i test di `tests/` su regole di punteggio, tabellone, calcolo della ruota e timer (con orologio simulato).
+* **Logica** (nessun browser): `npm test` — esegue con `node --test` i test di `tests/` su regole di punteggio (inclusa la classifica con ex aequo), tabellone, calcolo della ruota e timer (con orologio simulato).
 * **End-to-end**: `pip install playwright` e `playwright install chromium`, poi `python verify.py`. Avvia da solo il server, gioca una partita simulata e controlla: timer da 60 e da 30 secondi, scadenza e passaggio di mano, popup in basso senza sfocatura con tabellone visibile, ANNULLA, consonanti da tastiera, ripresa della partita, ruota nitida su HiDPI. Gli screenshot finiscono in `tests/out/`.
 
 > **Nota**: l'icona `icona.png` è 256×256. Alcuni browser richiedono anche una versione 512×512 per proporre l'installazione come app: se serve, aggiungila a `manifest.json`.

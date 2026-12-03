@@ -25,3 +25,16 @@ export function awardRound(player) {
 
 /** Indice del giocatore successivo. */
 export const nextPlayerIndex = (current, total) => (current + 1) % total;
+
+/** Classifica finale con ex aequo (ranking "alla olimpica"): a pari punti, stessa posizione;
+ *  la posizione successiva salta tanti posti quanti sono i pari merito (es. 1, 1, 3, 4 · 1, 2, 2, 4 · 1, 1, 1).
+ *  Restituisce [{ player, place, tied }], ordinato per punteggio decrescente (a pari punti, ordine di inserimento). */
+export function rankPlayers(players) {
+  const sorted = [...players].sort((a, b) => b.totalScore - a.totalScore);
+  const ranked = sorted.map((player, i) => {
+    const firstSame = sorted.findIndex(p => p.totalScore === player.totalScore);
+    return { player, place: firstSame + 1, tied: false };
+  });
+  ranked.forEach(r => { r.tied = ranked.filter(o => o.place === r.place).length > 1; });
+  return ranked;
+}

@@ -283,20 +283,24 @@ export function updateDots() {
 }
 
 /* ────────────────────────────  PODIO  ──────────────────────────── */
-export function renderPodium(sorted) {
+/** ranked: [{ player, place, tied }] da rankPlayers(). Stessa posizione = stesso stile (1° = oro). */
+export function renderPodium(ranked) {
   const stage = $('podium-stage');
   stage.innerHTML = '';
-  sorted.forEach((p, di) => {
-    const pc = di + 1;
+  ranked.forEach(({ player: p, place: pc, tied }, di) => {
     const name = escapeHtml(String(p.name).toUpperCase());
     const div = document.createElement('div');
-    div.className = `p-place p-place-${pc} anim-up`;
+    div.className = `p-place p-place-${pc}${tied ? ' p-tied' : ''} anim-up`;
     div.style.animationDelay = `${di * 0.18}s`;
+    const badge = tied
+      ? `<div class="podium-tie-badge">EX AEQUO</div>`
+      : '';
     const blockContent = pc === 1
       ? `<div class="winner-card">
           <div class="winner-crown">${faIcon('fa-crown')}</div>
           <div class="winner-name">${name}</div>
           <div class="winner-score">${fmt(p.totalScore)}</div>
+          ${badge}
         </div>`
       : `<div class="podium-mini-card">
           <div class="podium-mini-accent"></div>
@@ -304,6 +308,7 @@ export function renderPodium(sorted) {
             <div class="podium-mini-name">${name}</div>
             <div class="podium-mini-score">${fmt(p.totalScore)}</div>
           </div>
+          ${badge}
         </div>`;
     div.innerHTML = `
       <div class="p-name">${name}</div>

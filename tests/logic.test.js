@@ -7,7 +7,7 @@ import {
   packWords, buildGrid, revealLetter, revealAll, allRevealed, isLetterFound, revealFromUsed,
 } from '../js/board-logic.js';
 import {
-  canBuyVowel, chargeVowel, pointsForLetter, doubleRoundScore, roundAward, awardRound, nextPlayerIndex,
+  canBuyVowel, chargeVowel, pointsForLetter, doubleRoundScore, roundAward, awardRound, nextPlayerIndex, rankPlayers,
 } from '../js/rules.js';
 import { planSpin, segmentAtPointer } from '../js/wheel-math.js';
 import { VOWEL_COST, MIN_WIN_ROUND_SCORE, TURN_TIME, GUESS_TIME } from '../js/constants.js';
@@ -129,4 +129,45 @@ test('planSpin: la ruota si ferma sullo spicchio previsto, da qualsiasi angolo d
       assert.equal(segmentAtPointer(n, start + totalRot), tIdx, `n=${n} start=${start}`);
     }
   }
+});
+
+/* ───────── classifica finale con ex aequo ───────── */
+const mk = (...scores) => scores.map((totalScore, i) => ({ name: `G${i + 1}`, roundScore: 0, totalScore }));
+const places = ranked => ranked.map(r => r.place);
+
+test('rankPlayers: nessun pari merito, posizioni 1, 2, 3', () => {
+  const r = rankPlayers(mk(1000, 3000, 2000));
+  assert.deepEqual(places(r), [1, 2, 3]);
+  assert.deepEqual(r.map(x => x.player.name), ['G2', 'G3', 'G1']);
+  assert.ok(r.every(x => !x.tied));
+});
+
+test('rankPlayers: ex aequo al primo posto, il successivo salta al 3°', () => {
+  const r = rankPlayers(mk(3000, 3000, 1000));
+  assert.deepEqual(places(r), [1, 1, 3]);
+  assert.deepEqual(r.map(x => x.tied), [true, true, false]);
+});
+
+test('rankPlayers: ex aequo al secondo posto (non solo per il vincitore)', () => {
+  const r = rankPlayers(mk(1500, 4000, 1500, 500));
+  assert.deepEqual(places(r), [1, 2, 2, 4]);
+  assert.deepEqual(r.map(x => x.tied), [false, true, true, false]);
+});
+
+test('rankPlayers: ex aequo in coda (ultimo posto)', () => {
+  const r = rankPlayers(mk(5000, 2000, 2000, 2000));
+  assert.deepEqual(places(r), [1, 2, 2, 2]);
+});
+
+test('rankPlayers: tutti a pari punti, e doppia coppia di pari merito', () => {
+  assert.deepEqual(places(rankPlayers(mk(2000, 2000, 2000))), [1, 1, 1]);
+  assert.deepEqual(places(rankPlayers(mk(3000, 3000, 1000, 1000, 0))), [1, 1, 3, 3, 5]);
+});
+
+test('rankPlayers: non modifica l\'array originale e gestisce i casi limite', () => {
+  const players = mk(100, 300, 200);
+  rankPlayers(players);
+  assert.deepEqual(players.map(p => p.name), ['G1', 'G2', 'G3']);
+  assert.deepEqual(rankPlayers([]), []);
+  assert.deepEqual(places(rankPlayers(mk(0))), [1]);
 });

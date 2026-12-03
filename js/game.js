@@ -5,7 +5,7 @@ import { TURN_TIME, GUESS_TIME, VOWEL_COST } from './constants.js';
 import { normalizeBoardEntry, isValidBoardsFile, fmt } from './utils.js';
 import { buildGrid, revealLetter, revealAll, allRevealed, revealFromUsed } from './board-logic.js';
 import {
-  canBuyVowel, chargeVowel, pointsForLetter, doubleRoundScore, awardRound, nextPlayerIndex,
+  canBuyVowel, chargeVowel, pointsForLetter, doubleRoundScore, awardRound, nextPlayerIndex, rankPlayers,
 } from './rules.js';
 import { createTimer } from './timer.js';
 import { playSound } from './audio.js';
@@ -399,8 +399,7 @@ function boardSolved(winIdx) {
 
 function showPodium() {
   clearSave();   // partita conclusa
-  const sorted = [...G.players].sort((a, b) => b.totalScore - a.totalScore);
-  ui.renderPodium(sorted);
+  ui.renderPodium(rankPlayers(G.players));   // gestisce gli ex aequo in qualsiasi posizione
   ui.spawnConfetti();
   playSound('winner');
   ui.showScreen('screen-podium');

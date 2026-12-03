@@ -507,9 +507,7 @@ body::before {
   box-shadow:0 0 38px rgba(255,215,0,0.48);
   border:4px solid rgba(255,255,255,0.35);
 }
-.p-place-2 .p-block,
-.p-place-3 .p-block,
-.p-place-4 .p-block {
+.p-place:not(.p-place-1) .p-block {
   height:82px;
   background:linear-gradient(90deg,#04104a 0%, #020a33 100%);
   border:3px solid #e2c300;
@@ -532,7 +530,10 @@ body::before {
 .p-place-2 .podium-mini-accent { background:linear-gradient(180deg,#E7EDF1,#A9B5BE); }
 .p-place-3 .podium-mini-accent { background:linear-gradient(180deg,#FF9E2C,#D36A00); }
 .p-place-4 .podium-mini-accent { background:linear-gradient(180deg,#8FE1FF,#5FAFD2); }
+.p-place-5 .podium-mini-accent,
+.p-place-6 .podium-mini-accent { background:linear-gradient(180deg,#C9B8FF,#8B74D6); }
 .podium-mini-body {
+  min-width:0;
   display:flex;
   flex-direction:column;
   line-height:1;
@@ -584,14 +585,33 @@ body::before {
   color:#fff;
   text-shadow:0 2px 8px rgba(13,35,122,0.55);
 }
-.p-place-2 .p-name,
-.p-place-3 .p-name,
-.p-place-4 .p-name,
-.p-place-2 .p-score,
-.p-place-3 .p-score,
-.p-place-4 .p-score {
+.p-place .p-name,
+.p-place .p-score {
   display:none;
 }
+/* Ex aequo: etichetta di posizione condivisa */
+.podium-tie-badge {
+  font-family:'Bebas Neue',cursive;
+  font-size:0.95rem;
+  letter-spacing:2px;
+  white-space:nowrap;
+  margin-left:auto;
+  padding:4px 10px;
+  border-radius:999px;
+  color:var(--gold);
+  background:rgba(255,215,0,0.12);
+  border:1px solid rgba(255,215,0,0.45);
+}
+.winner-card .podium-tie-badge {
+  margin-left:0;
+  color:#0d237a;
+  background:rgba(255,255,255,0.45);
+  border-color:rgba(13,35,122,0.35);
+}
+/* Più vincitori a pari merito: schede oro più compatte, così stanno in schermo */
+.p-place-1.p-tied .p-block { height:auto; min-height:150px; }
+.p-place-1.p-tied .winner-card { height:auto; gap:6px; padding:12px 10px 14px; }
+.p-place-1.p-tied .winner-crown { font-size:2.6rem; }
 .btn-restart {
   margin-top:48px; padding:14px 54px;
   font-family:'Bebas Neue',cursive; font-size:1.5rem; letter-spacing:5px;

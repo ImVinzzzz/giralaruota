@@ -139,3 +139,4 @@ Legenda: ✅ implementato · ➖ ignorato su indicazione · 🔄 implementato in
 | 03/12/2026 | Ruota offscreen/HiDPI, font locali, PWA, salvataggio partita, audio, tastiera fisica, accessibilità | `js/*`, `fonts/*`, `manifest.json`, `sw.js` |
 | 03/12/2026 | Test automatici e `verify.py` con asserzioni | `tests/*`, `verify.py`, `package.json` |
 | 03/12/2026 | Pulsante «Editor delle frasi» (icona `fa-pen-to-square`) nella schermata partita e concorrenti; editor nella cache offline | `index.html`, `style.css`, `sw.js`, `README.md` |
+| 03/12/2026 | Podio con ex aequo in qualsiasi posizione (`rankPlayers()`, etichetta EX AEQUO, posizione successiva saltata) e 6 test nuovi | `js/rules.js`, `js/game.js`, `js/ui.js`, `style.css`, `tests/logic.test.js`, `README.md` |
