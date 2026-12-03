@@ -4,19 +4,45 @@
      <meta charset="UTF-8">
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <title>Gira la Ruota</title>
-     <link rel="website icon" type="png" href="icona.png">
-     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/png" href="icona.png">
+     <link rel="apple-touch-icon" href="icona.png">
+     <link rel="manifest" href="manifest.json">
+     <meta name="theme-color" content="#070B25">
+     <!-- font in locale (fonts/): nessuna dipendenza da CDN, il gioco funziona anche offline -->
+     <link rel="stylesheet" href="fonts.css">
      <link rel="stylesheet" href="fontawesome/css/fontawesome.min.css">
      <link rel="stylesheet" href="fontawesome/css/solid.min.css">
      <link rel="stylesheet" href="style.css">
-     <script src="script.js" defer></script>
+     <!-- Il gioco è diviso in moduli ES (js/): serve un server locale (Live Server, python -m http.server) -->
+     <script type="module" src="js/main.js"></script>
+     <script>
+       if (location.protocol === 'file:') {
+         document.addEventListener('DOMContentLoaded', function () {
+           document.getElementById('file-warning').hidden = false;
+         });
+       }
+     </script>
 </head>
 <body>
+
+<!-- Avviso se la pagina è aperta con doppio clic (file://): i moduli ES richiedono un server -->
+<div id="file-warning" class="file-warning" role="alert" hidden>
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  Per giocare apri il progetto tramite un server locale (es. l'estensione <b>Live Server</b> di VS Code,
+  oppure <code>python -m http.server 8000</code> dalla cartella del progetto) e vai su
+  <code>http://localhost:8000</code>. Aprendo il file con doppio clic il gioco non parte.
+</div>
+
+<!-- Audio: muto e volume -->
+<div class="audio-ctl" id="audio-ctl">
+  <button id="btn-mute" type="button" aria-pressed="false" aria-label="Audio attivo: disattiva"><i class="fa-solid fa-volume-high"></i></button>
+  <input id="vol-range" type="range" min="0" max="100" value="100" aria-label="Volume">
+</div>
 
 <!-- ════════════════════════════════════════════
      SCREEN 1 — LOGO
      ════════════════════════════════════════════ -->
-<div id="screen-logo" class="screen active" onclick="goPlayers()">
+<div id="screen-logo" class="screen active" role="button" tabindex="0" aria-label="Clicca per iniziare">
   <div class="logo-wrap">
     <!-- Sostituisci il contenuto .logo-box con un <img src="logo_grande.png">
     <div class="logo-box" id="logo-main">
@@ -36,17 +62,25 @@
   <div class="players-logo-sm">[LOGO PICCOLO]</div> -->
      <img src="logo_mini.png">
   <h2 class="players-heading">PARTITA e CONCORRENTI</h2>
+  <!-- Partita salvata: compare solo se esiste un salvataggio valido -->
+  <div id="resume-box" class="resume-box" hidden>
+    <div id="resume-text" class="resume-text"></div>
+    <div class="resume-btns">
+      <button id="btn-resume" type="button" class="btn-resume">RIPRENDI PARTITA</button>
+      <button id="btn-discard-save" type="button" class="btn-secondary">SCARTA</button>
+    </div>
+  </div>
   <div class="players-form">
     <div class="players-options">
-         <!-- button class="btn-secondary" onclick="openEditor()">MODIFICA FRASI</button -->
-      <div class="players-options-label">Seleziona la partita</div>
-      <select id="phrases-select" class="players-select" onchange="loadBoards()">
+      <label class="players-options-label" for="phrases-select">Seleziona la partita</label>
+      <select id="phrases-select" class="players-select">
         <option value="" disabled selected>Caricamento partite...</option>
       </select>
     </div>
+    <div id="phrases-warning" class="phrases-warning" role="alert" hidden></div>
     <div class="players-options">
-      <div class="players-options-label">Numero di giocatori</div>
-      <select id="player-count" class="players-select" onchange="updatePlayerInputs()">
+      <label class="players-options-label" for="player-count">Numero di giocatori</label>
+      <select id="player-count" class="players-select">
         <option value="" selected disabled>Seleziona...</option>
         <option value="2">2</option>
         <option value="3">3</option>
@@ -62,24 +96,7 @@
       <div class="p-row" id="player-row-4"><div class="p-badge">4</div><input class="p-input" id="p4" type="text" placeholder="Concorrente 4" maxlength="18"></div>
       <div class="p-row" id="player-row-5"><div class="p-badge">5</div><input class="p-input" id="p5" type="text" placeholder="Concorrente 5" maxlength="18"></div>
       <div class="p-row" id="player-row-6"><div class="p-badge">6</div><input class="p-input" id="p6" type="text" placeholder="Concorrente 6" maxlength="18"></div>
-      <button class="btn-primary" onclick="startGame()">INIZIA IL GIOCO!</button>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════════
-     SCREEN EDITOR — JSON QUESTIONS
-     ════════════════════════════════════════════ -->
-<div id="screen-editor" class="screen">
-  <img src="logo_mini.png" alt="Logo">
-  <h2 class="players-heading">EDITOR FRASI</h2>
-
-  <div class="editor-layout">
-    <p class="editor-help">Compila le schede in ordine: ID (giallo) non modificabile, argomento e frase (convertita in MAIUSCOLO automaticamente).</p>
-    <div class="editor-cards" id="editor-cards"></div>
-    <div class="editor-actions">
-      <button class="btn-secondary" onclick="saveBoardsJson()">SOVRASCRIVI JSON</button>
-      <button class="btn-secondary" onclick="closeEditor()">TORNA INDIETRO</button>
+      <button id="btn-start" type="button" class="btn-primary">INIZIA IL GIOCO!</button>
     </div>
   </div>
 </div>
@@ -91,7 +108,7 @@
   <div id="tr-manche" class="tr-manche">TABELLONE 1 DI 5</div>
   <div id="tr-topic"  class="tr-topic" style="margin:8px 0">CINEMA</div>
   <div id="tr-start"  class="tr-start">Inizia: <span id="tr-player">—</span></div>
-  <button class="btn-go" onclick="launchBoard()">GIOCHIAMO!</button>
+  <button id="btn-go" type="button" class="btn-go">GIOCHIAMO!</button>
 </div>
 
 <!-- ════════════════════════════════════════════
@@ -104,11 +121,11 @@
 
     <!-- LEFT: WHEEL -->
     <div class="wheel-panel">
-      <canvas id="wheel-canvas" width="248" height="248"></canvas>
-      <button class="btn-spin" id="btn-spin" onclick="spinWheel()"><i class="fa-solid fa-arrows-rotate"></i> GIRA!</button>
+      <canvas id="wheel-canvas" width="248" height="248" role="img" aria-label="Ruota della fortuna"></canvas>
+      <button class="btn-spin" id="btn-spin" type="button"><i class="fa-solid fa-arrows-rotate"></i> GIRA!</button>
       <div class="result-box">
         <div class="result-lbl">RISULTATO</div>
-        <div class="result-val" id="result-val">—</div>
+        <div class="result-val" id="result-val" aria-live="polite">—</div>
       </div>
       <!-- VOCALI ACQUISTABILI -->
       <div class="vowel-section">
@@ -116,14 +133,14 @@
         <div class="vowel-cost-lbl">– 500 PUNTI –</div>
         <div class="vowel-row" id="vowel-row"></div>
       </div>
-      <button class="btn-solve" onclick="promptSolve()"><i class="fa-solid fa-lightbulb"></i> SOLUZIONE</button>
+      <button class="btn-solve" id="btn-solve" type="button"><i class="fa-solid fa-lightbulb"></i> SOLUZIONE</button>
     </div>
 
     <!-- CENTER: BOARD + KEYBOARD -->
     <div class="center-panel">
       <div class="turn-banner">Turno di:&nbsp;<span id="turn-name">—</span></div>
       <!-- Timer di turno: 60 secondi per scegliere (gira / vocale / soluzione) -->
-      <div class="turn-timer idle" id="turn-timer" aria-live="off">
+      <div class="turn-timer idle" id="turn-timer" role="timer" aria-live="off" aria-label="Tempo rimasto per il turno">
         <div class="turn-timer-track"><div class="turn-timer-bar" id="turn-timer-bar"></div></div>
         <span class="turn-timer-val" id="turn-timer-val">—</span>
       </div>
@@ -175,45 +192,46 @@
 <!-- Solve -->
 <!-- Popup compatto in basso: lo sfondo NON viene sfocato, il tabellone resta visibile -->
 <div class="overlay overlay-solve" id="modal-solve">
-  <div class="modal modal-solve">
-    <div class="modal-icon"><i class="fa-solid fa-lightbulb"></i></div>
+  <div class="modal modal-solve" role="dialog" aria-modal="true" aria-labelledby="solve-title" aria-describedby="solve-sub">
+    <div class="modal-icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></div>
     <div class="modal-solve-text">
-      <div class="modal-title">SOLUZIONE</div>
+      <div class="modal-title" id="solve-title">SOLUZIONE</div>
       <div class="modal-sub" id="solve-sub">La soluzione è corretta?</div>
     </div>
     <div class="modal-btns">
-      <button class="btn-yes" onclick="resolveSolve(true)">SÌ <i class="fa-solid fa-check"></i></button>
-      <button class="btn-no"  onclick="resolveSolve(false)">NO <i class="fa-solid fa-xmark"></i></button>
+      <button id="btn-solve-yes" type="button" class="btn-yes">SÌ <i class="fa-solid fa-check"></i></button>
+      <button id="btn-solve-no" type="button" class="btn-no">NO <i class="fa-solid fa-xmark"></i></button>
+      <button id="btn-solve-cancel" type="button" class="btn-cancel">ANNULLA</button>
     </div>
   </div>
 </div>
 
 <!-- Event (Passamano / Perde tutto / Raddoppia) -->
 <div class="overlay" id="modal-event">
-  <div class="modal">
-    <div class="modal-icon" id="ev-icon"><i class="fa-solid fa-people-arrows"></i></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ev-title" aria-describedby="ev-sub">
+    <div class="modal-icon" aria-hidden="true" id="ev-icon"><i class="fa-solid fa-people-arrows"></i></div>
     <div class="modal-title" id="ev-title">PASSAMANO!</div>
     <div class="modal-sub"   id="ev-sub">Il turno passa al prossimo concorrente</div>
     <div class="modal-btns">
-      <button class="btn-ok" onclick="closeEventModal()">CONTINUA</button>
+      <button id="btn-event-ok" type="button" class="btn-ok">CONTINUA</button>
     </div>
   </div>
 </div>
 
 <!-- Win announcement — small, bottom of screen -->
 <div class="overlay-bottom" id="modal-win">
-  <div class="modal-sm">
-    <div class="modal-icon" id="win-icon"><i class="fa-solid fa-trophy"></i></div>
+  <div class="modal-sm" role="dialog" aria-modal="true" aria-labelledby="win-title" aria-describedby="win-sub">
+    <div class="modal-icon" aria-hidden="true" id="win-icon"><i class="fa-solid fa-trophy"></i></div>
     <div class="modal-title" id="win-title">VINCE LA MANCHE!</div>
     <div class="modal-sub"   id="win-sub">Ottimo!</div>
     <div class="modal-btns">
-      <button class="btn-ok" onclick="closeWinModal()">CONTINUA</button>
+      <button id="btn-win-ok" type="button" class="btn-ok">CONTINUA</button>
     </div>
   </div>
 </div>
 
 <!-- Toast -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- Confetti -->
 <div id="confetti"></div>

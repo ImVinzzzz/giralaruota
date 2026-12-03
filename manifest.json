@@ -1,0 +1,15 @@
+{
+  "name": "Gira la Ruota",
+  "short_name": "Gira la Ruota",
+  "description": "Gioco a turni ispirato a La Ruota della Fortuna, per 2-6 giocatori.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070B25",
+  "theme_color": "#070B25",
+  "icons": [
+    { "src": "icona.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

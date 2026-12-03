@@ -1,0 +1,12 @@
+/* Font locali (niente CDN): il gioco funziona anche offline.
+   Bebas Neue e Oswald, sottoinsieme "latin" (include le lettere accentate italiane). */
+@font-face { font-family:'Bebas Neue'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Oswald'; font-style:normal; font-weight:300; font-display:swap;
+  src:url('fonts/oswald-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family:'Oswald'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('fonts/oswald-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Oswald'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('fonts/oswald-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family:'Oswald'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('fonts/oswald-latin-700-normal.woff2') format('woff2'); }
