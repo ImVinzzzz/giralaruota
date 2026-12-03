@@ -484,12 +484,22 @@ body::before {
   justify-content:center;
   gap:14px;
 }
+.p-row {
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+  gap:14px;
+  /* 1 giocatore = 360px; ogni pari merito in più aggiunge 180px (max 94% dello schermo) */
+  width:min(94vw, calc(180px * (var(--n, 1) + 1)));
+}
 .p-place {
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:6px;
-  width:min(92vw, 360px);
+  flex:1 1 0;
+  min-width:0;
+  container-type:inline-size;   /* i testi dei pari merito si adattano alla larghezza della scheda */
 }
 .p-name  { font-family:'Bebas Neue',cursive; font-size:1.15rem; letter-spacing:2px; text-align:center; max-width:100%; }
 .p-score { font-family:'Bebas Neue',cursive; font-size:1.35rem; color:var(--gold); }
@@ -610,8 +620,25 @@ body::before {
 }
 /* Più vincitori a pari merito: schede oro più compatte, così stanno in schermo */
 .p-place-1.p-tied .p-block { height:auto; min-height:150px; }
-.p-place-1.p-tied .winner-card { height:auto; gap:6px; padding:12px 10px 14px; }
+.p-place-1.p-tied .winner-card { height:auto; gap:6px; padding:12px 8px 14px; }
 .p-place-1.p-tied .winner-crown { font-size:2.6rem; }
+
+/* Pari merito affiancati: schede strette, contenuto centrato e testi proporzionali alla scheda */
+.p-row-tied .p-block { height:auto; }
+.p-row-tied .p-place:not(.p-place-1) .p-block { height:auto; min-height:96px; padding:12px 8px; justify-content:center; }
+.p-row-tied .podium-mini-card { flex-direction:column; justify-content:center; text-align:center; gap:8px; }
+.p-row-tied .podium-mini-accent { width:42px; height:8px; }
+.p-row-tied .podium-mini-body { align-items:center; gap:4px; }
+.p-row-tied .podium-mini-name,
+.p-row-tied .winner-name {
+  font-size:clamp(1rem, 12cqw, 2.1rem);
+  letter-spacing:1px;
+  line-height:1;
+  overflow-wrap:anywhere;
+}
+.p-row-tied .podium-mini-score,
+.p-row-tied .winner-score { font-size:clamp(1rem, 9cqw, 1.6rem); letter-spacing:1px; }
+.p-row-tied .podium-tie-badge { margin-left:0; font-size:clamp(0.7rem, 7cqw, 0.95rem); letter-spacing:1px; padding:3px 8px; }
 .btn-restart {
   margin-top:48px; padding:14px 54px;
   font-family:'Bebas Neue',cursive; font-size:1.5rem; letter-spacing:5px;
@@ -728,7 +755,7 @@ body::before {
 .modal-icon i + i { margin-left:0.06em; }
 .modal-icon .fa-skull { color:#FF6B6B; filter:drop-shadow(0 0 14px rgba(255,107,107,0.5)); }
 .modal-icon .fa-people-arrows { color:var(--blue-glow); filter:drop-shadow(0 0 14px rgba(41,121,255,0.55)); }
-.winner-crown i { color:var(--gold); }
+.winner-crown i { color:#000; }   /* nera: l'oro sulla scheda dorata non si vedrebbe */
 .toast i { margin-right:0.55em; }
 
 /* ============================================================
