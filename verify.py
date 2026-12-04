@@ -118,7 +118,7 @@ def main():
         start_game(page, base, names=("<b>Anna</b>", "Luca"))
 
         v = timer_value(page)
-        check(v is not None and 58 <= v <= 60, f"il timer parte da 60 secondi (letto: {v})")
+        check(v is not None and 43 <= v <= 45, f"il timer parte da 45 secondi (letto: {v})")
         check(page.locator("#screen-game.active").count() == 1, "la schermata di gioco è attiva")
         check(page.locator("#screen-editor").count() == 0, "l'editor integrato è stato rimosso")
 
@@ -153,15 +153,16 @@ def main():
         page.wait_for_selector("#modal-solve:not(.on)", state="attached")
         after = timer_value(page)
         check(after is not None and before is not None and after <= before, f"Annulla (Esc) riprende dai secondi rimasti ({before} → {after})")
-        check(after < 60, "Annulla non riporta il timer a 60")
+        check(after < 45, "Annulla non riporta il timer a 45")
 
         # giro con ruota tutta a punteggio: poi 30 secondi per la consonante
         make_all_score(page, 300)
         page.click("#btn-spin")
+        check(page.locator("#btn-solve").is_disabled(), "SOLUZIONE è bloccata mentre la ruota gira")
         page.wait_for_function("document.querySelector('#result-val').textContent.includes('300')", timeout=9000)
         v = timer_value(page)
         check(v is not None and 27 <= v <= 30, f"dopo il giro il timer riparte da 30 secondi (letto: {v})")
-        check(page.locator("#btn-solve").is_enabled(), "SOLUZIONE resta disponibile durante la scelta della consonante")
+        check(page.locator("#btn-solve").is_disabled(), "SOLUZIONE è bloccata durante la scelta della consonante")
 
         # consonante dalla tastiera fisica
         letter = first_consonant_in_phrase(page)
@@ -172,7 +173,8 @@ def main():
         check(page.locator(f"#kb-{letter}.found").count() == 1, f"la lettera {letter} risulta trovata")
         check(st["round"][0] >= 300, f"punti assegnati ({st['round'][0]})")
         v = timer_value(page)
-        check(v is not None and v >= 58, f"dopo la consonante giusta si torna alla scelta con 60 secondi (letto: {v})")
+        check(v is not None and v >= 43, f"dopo la consonante giusta si torna alla scelta con 45 secondi (letto: {v})")
+        check(page.locator("#btn-solve").is_enabled(), "SOLUZIONE torna disponibile nella nuova fase di scelta")
         page.screenshot(path=str(OUT / "partita.png"))
 
         # le vocali NON si comprano dalla tastiera fisica
@@ -211,8 +213,8 @@ def main():
         start_game(page, base)
         page.clock.run_for(500)
         check(game_state(page)["cur"] == 0, "parte il primo giocatore")
-        page.clock.run_for(61000)
-        check(game_state(page)["cur"] == 1, "scaduti i 60 s di scelta la mano passa al giocatore successivo")
+        page.clock.run_for(46000)
+        check(game_state(page)["cur"] == 1, "scaduti i 45 s di scelta la mano passa al giocatore successivo")
         check("Tempo scaduto" in page.inner_text("#toast"), "compare l'avviso «Tempo scaduto»")
         v = timer_value(page)
         check(v is not None and v >= 58, f"il timer riparte da 60 per il nuovo giocatore (letto: {v})")

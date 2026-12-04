@@ -331,7 +331,7 @@ body::before {
 }
 .turn-banner span { color:var(--gold); font-size:1.35rem; text-shadow:var(--shadow-gold); }
 
-/* TURN TIMER (60 s) */
+/* TURN TIMER (45 s) */
 .turn-timer {
   display:flex; align-items:center; gap:12px;
   width:min(440px, 80%);
@@ -928,7 +928,7 @@ body::before {
 
 
 /* ============================================================
-   TIMER (60 s scelta · 30 s consonante), ANNULLA, RIPRESA, AUDIO, AVVISI
+   TIMER (45 s scelta · 30 s consonante), ANNULLA, RIPRESA, AUDIO, AVVISI
    ============================================================ */
 .turn-timer.paused { opacity:0.75; }
 .turn-timer.paused .turn-timer-val { color:var(--gold-dim); }
