@@ -102,7 +102,7 @@ export function renderTurnTimer(msLeft, totalMs = TURN_TIME * 1000) {
   if (!box) return;
   const left = Math.max(0, Math.ceil(msLeft / 1000));
   const pct = Math.max(0, Math.min(100, (msLeft / totalMs) * 100));
-  const k = totalMs / (TURN_TIME * 1000);   // soglie scalate sulla durata del giro (60 s o 30 s)
+  const k = totalMs / (TURN_TIME * 1000);   // soglie scalate sulla durata del giro (45 s o 30 s)
   box.classList.toggle('warn', left <= TIMER_WARN * k && left > TIMER_DANGER * k);
   box.classList.toggle('danger', left <= TIMER_DANGER * k);
   $('turn-timer-val').textContent = left;
@@ -233,7 +233,8 @@ export function syncKeyboard() {
   const spinBtn = $('btn-spin');
   if (spinBtn) spinBtn.disabled = G.phase !== 'spin' || G.spinning;
   const solveBtn = $('btn-solve');
-  if (solveBtn) solveBtn.disabled = G.spinning || G.phase === 'wait';
+  // SOLUZIONE solo nella fase di scelta: bloccata durante il giro, la scelta della consonante e le attese
+  if (solveBtn) solveBtn.disabled = G.spinning || G.phase !== 'spin';
   syncVowels();
 }
 

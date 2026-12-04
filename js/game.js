@@ -14,7 +14,7 @@ import { drawWheel, animateSpin } from './wheel.js';
 import * as ui from './ui.js';
 
 /* ────────────────────────────  TIMER DI TURNO  ────────────────────────────
-   - 60 s (TURN_TIME) per SCEGLIERE l'azione: gira, compra una vocale o dai la soluzione (phase 'spin').
+   - 45 s (TURN_TIME) per SCEGLIERE l'azione: gira, compra una vocale o dai la soluzione (phase 'spin').
    - 30 s (GUESS_TIME) per CHIAMARE LA CONSONANTE dopo il giro (phase 'guess' o 'raddoppia').
    Si ferma durante il giro della ruota, gli eventi, l'acquisto di una vocale e dopo la lettera chiamata;
    con il popup Soluzione è in pausa e, se si annulla, riprende dai secondi rimasti.
@@ -345,7 +345,7 @@ function onSpinDone(idx) {
 
 /* ────────────────────────────  SOLUZIONE  ──────────────────────────── */
 export function promptSolve() {
-  if (G.spinning || G.phase === 'wait') return;
+  if (G.spinning || G.phase !== 'spin') return;   // niente soluzione durante il giro o la scelta della consonante
   timer.pause();   // durante la soluzione il tempo è sospeso (riprende se si annulla)
   ui.openSolve(G.players[G.curPlayer].name);
 }
