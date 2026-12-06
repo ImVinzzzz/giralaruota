@@ -304,8 +304,8 @@
     },
     {
       "id": 3,
-      "topic": "LA GRANDE RAPINA AL TRENO",
-      "phrase": "NEL 1963 ASSALTARONO IL POSTALE PER LONDRA",
+      "topic": "'INGHILTERRA - 1963",
+      "phrase": "LA GRANDE RAPINA AL TRENO POSTALE PER LONDRA",
       "wheel": [
         {
           "label": "",
@@ -455,8 +455,8 @@
     },
     {
       "id": 4,
-      "topic": "IL MUSEO GARDNER",
-      "phrase": "A BOSTON FINTI AGENTI RUBARONO TREDICI OPERE",
+      "topic": "BOSTON - 1990",
+      "phrase": "FINTI AGENTI RUBARONO AL MUSEO GARDNER TREDICI OPERE",
       "wheel": [
         {
           "label": "",
