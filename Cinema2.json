@@ -1,0 +1,759 @@
+{
+  "boards": [
+    {
+      "id": 1,
+      "topic": "I FRATELLI LUMIÈRE",
+      "phrase": "NEL 1895 STUPIRONO PARIGI CON IL CINEMATOGRAFO",
+      "wheel": [
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "raddoppia",
+          "color": "#DBB42C"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 1000,
+          "type": "score",
+          "color": "#A47E1B"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "ROBERTO BENIGNI",
+      "phrase": "HA VINTO L'OSCAR CON LA VITA È BELLA",
+      "wheel": [
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "raddoppia",
+          "color": "#DBB42C"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 2000,
+          "type": "score",
+          "color": "#A47E1B"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "SOPHIA LOREN",
+      "phrase": "PREMIATA CON L'OSCAR PER IL FILM LA CIOCIARA",
+      "wheel": [
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 3000,
+          "type": "score",
+          "color": "#A47E1B"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "raddoppia",
+          "color": "#DBB42C"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "topic": "ALFRED HITCHCOCK",
+      "phrase": "IL MAGO DEL BRIVIDO CHE APPARIVA NEI SUOI FILM",
+      "wheel": [
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 4000,
+          "type": "score",
+          "color": "#A47E1B"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "raddoppia",
+          "color": "#DBB42C"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "topic": "CINECITTÀ",
+      "phrase": "A ROMA SONO GLI STUDI DOVE SI GIRÒ BEN HUR",
+      "wheel": [
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 100,
+          "type": "score",
+          "color": "#FF0000"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 400,
+          "type": "score",
+          "color": "#DEFF0A"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 800,
+          "type": "score",
+          "color": "#580AFF"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 5000,
+          "type": "score",
+          "color": "#A47E1B"
+        },
+        {
+          "label": "",
+          "value": 200,
+          "type": "score",
+          "color": "#FF8700"
+        },
+        {
+          "label": "",
+          "value": 700,
+          "type": "score",
+          "color": "#147DF5"
+        },
+        {
+          "label": "",
+          "value": 900,
+          "type": "score",
+          "color": "#BE0AFF"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "raddoppia",
+          "color": "#DBB42C"
+        },
+        {
+          "label": "",
+          "value": 500,
+          "type": "score",
+          "color": "#A1FF0A"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "passamano",
+          "color": "#F8F9FA"
+        },
+        {
+          "label": "",
+          "value": 0,
+          "type": "perdetutto",
+          "color": "#212529"
+        },
+        {
+          "label": "",
+          "value": 300,
+          "type": "score",
+          "color": "#FFD300"
+        },
+        {
+          "label": "",
+          "value": 600,
+          "type": "score",
+          "color": "#0AFF99"
+        }
+      ]
+    }
+  ]
+}
