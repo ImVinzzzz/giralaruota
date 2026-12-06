@@ -1,7 +1,7 @@
 # Gira la Ruota 4.0 — Analisi del progetto
 
 Documento di analisi: funzionalità principali, architettura, stato dei consigli di ottimizzazione.
-Aggiornato al 03/12/2026 (timer a due fasi, popup "Soluzione" con ANNULLA, refactoring in moduli ES, PWA).
+Aggiornato al 06/12/2026 (timer a due fasi, popup "Soluzione" con ANNULLA, refactoring in moduli ES, PWA).
 
 ---
 
@@ -45,18 +45,18 @@ Va servita da un **server locale** (`python -m http.server 8000` o Live Server):
 ### ⏱ Timer di turno a due fasi
 | Fase | Durata | Costante |
 |---|---|---|
-| Scelta: gira / vocale / soluzione | **60 s** | `TURN_TIME` |
+| Scelta: gira / vocale / soluzione | **45 s** | `TURN_TIME` |
 | Chiamata della consonante dopo la ruota (e dopo *Raddoppia*) | **30 s** | `GUESS_TIME` |
 
-- Barra + contatore sotto "Turno di:"; **arancione** a 1/3 del tempo, **rosso pulsante** a 1/6 (soglie `TIMER_WARN`/`TIMER_DANGER` riferite a 60 s, scalate per i 30 s).
-- Allo scadere: suono `passa.mp3`, avviso (specifico per la consonante) e **la mano passa**; il nuovo giocatore parte da 60 s.
-- Si ferma durante il giro, gli eventi (Passamano, Perde tutto) e il popup Soluzione; con ANNULLA **riprende dai secondi rimasti**. Dopo una consonante giusta torna a 60 s.
+- Barra + contatore sotto "Turno di:"; **arancione** a 1/3 del tempo, **rosso pulsante** a 1/6 (soglie `TIMER_WARN`/`TIMER_DANGER` riferite a 45 s, scalate per i 30 s).
+- Allo scadere: suono `passa.mp3`, avviso (specifico per la consonante) e **la mano passa**; il nuovo giocatore parte da 45 s.
+- Si ferma durante il giro, gli eventi (Passamano, Perde tutto) e il popup Soluzione; con ANNULLA **riprende dai secondi rimasti**. Dopo una consonante giusta torna a 45 s.
 - Basato su una **scadenza assoluta** (`Date.now()`): preciso anche se la scheda viene rallentata dal browser. Stati `idle / running / paused` e orologio iniettabile (testabile con un orologio finto).
 
 ### Popup Soluzione
 - Compatto, **ancorato in basso**, **senza sfocatura né oscuramento**: tabellone e lettere scoperte restano leggibili.
 - L'overlay trasparente a schermo intero blocca i clic sul gioco; focus iniziale su ANNULLA (l'opzione più sicura), Tab intrappolato nel popup.
-- Il pulsante SOLUZIONE è disabilitato mentre la ruota gira.
+- Il pulsante SOLUZIONE è disabilitato mentre la ruota gira e durante la scelta della consonante.
 
 ### Altro
 - **Salvataggio/ripresa** in `localStorage` a ogni cambio mano; **audio** con muto e volume ricordati.
@@ -141,3 +141,4 @@ Legenda: ✅ implementato · ➖ ignorato su indicazione · 🔄 implementato in
 | 03/12/2026 | Pulsante «Editor delle frasi» (icona `fa-pen-to-square`) nella schermata partita e concorrenti; editor nella cache offline | `index.html`, `style.css`, `sw.js`, `README.md` |
 | 03/12/2026 | Podio con ex aequo in qualsiasi posizione (`rankPlayers()`, etichetta EX AEQUO, posizione successiva saltata) e 6 test nuovi | `js/rules.js`, `js/game.js`, `js/ui.js`, `style.css`, `tests/logic.test.js`, `README.md` |
 | 03/12/2026 | Podio: pari merito affiancati sulla stessa riga; corona del vincitore nera (era gialla su sfondo oro) | `js/ui.js`, `style.css`, `README.md` |
+| 04/12/2026 | Timer di scelta ridotto da 60 a 45 s; SOLUZIONE disabilitata anche durante la scelta della consonante | `js/constants.js`, `js/ui.js`, `js/game.js`, `tests/logic.test.js`, `verify.py` |

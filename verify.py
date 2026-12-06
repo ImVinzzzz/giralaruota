@@ -197,7 +197,7 @@ def main():
         check(page.locator(".cell.revealed").count() == revealed_before, "la ripresa ripristina il tabellone")
         check(st["round"][0] >= 300, "la ripresa ripristina i punteggi")
         v = timer_value(page)
-        check(v is not None and v >= 58, "dopo la ripresa il timer riparte")
+        check(v is not None and v >= 43, "dopo la ripresa il timer riparte")
 
         # controlli audio
         page.click("#btn-mute")
@@ -217,7 +217,7 @@ def main():
         check(game_state(page)["cur"] == 1, "scaduti i 45 s di scelta la mano passa al giocatore successivo")
         check("Tempo scaduto" in page.inner_text("#toast"), "compare l'avviso «Tempo scaduto»")
         v = timer_value(page)
-        check(v is not None and v >= 58, f"il timer riparte da 60 per il nuovo giocatore (letto: {v})")
+        check(v is not None and v >= 43, f"il timer riparte da 45 per il nuovo giocatore (letto: {v})")
 
         make_all_score(page, 300)
         page.click("#btn-spin")
