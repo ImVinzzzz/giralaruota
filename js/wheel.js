@@ -8,6 +8,25 @@ let size = 248, C = 124, R = 112;   // derivati dal canvas in initWheel()
 let dpr = 1;
 let sprite = null, spriteSegs = null;
 
+// Icone degli spicchi speciali (Font Awesome Solid): le stesse dei popup degli eventi
+const SEG_ICONS = {
+  perdetutto: '\uf54c',   // fa-skull
+  passamano:  '\ue068',   // fa-people-arrows
+  raddoppia:  '\uf00d2',  // fa-xmark + fa-2 (×2)
+};
+const ICON_FONT = '"Font Awesome 7 Free"';
+
+/** Carica il font delle icone: il canvas non può disegnarle finché non è pronto. */
+export function loadWheelIcons() {
+  return document.fonts.load(`900 14px ${ICON_FONT}`, Object.values(SEG_ICONS).join(''));
+}
+
+/** Icona scura sugli spicchi chiari, bianca su quelli scuri (colore in formato #RRGGBB). */
+function iconColor(bg) {
+  const [r, gr, b] = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#1C2833' : '#fff';
+}
+
 export function initWheel() {
   canvas = document.getElementById('wheel-canvas');
   if (!canvas) return;
@@ -69,7 +88,7 @@ function buildSprite(segs) {
     g.fillStyle = '#fff';
     g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 4;
     const lines = seg.label.split('\n');
-    const dist = R * 0.64;
+    const dist = R * (SEG_ICONS[seg.type] ? 0.56 : 0.64);   // se c'è l'icona, il testo sta più al centro
     if (lines.length === 1) {
       const fs = seg.type === 'score' ? (seg.value >= 1000 ? 11 : 13) : (seg.label.length > 8 ? 10 : 12);
       g.font = `bold ${fs}px Oswald,sans-serif`;
@@ -79,6 +98,25 @@ function buildSprite(segs) {
       g.fillText(lines[0], dist, -4);
       g.fillText(lines[1], dist, 9);
     }
+    g.restore();
+  });
+
+  // 4. icone degli spicchi speciali, vicino al bordo esterno (la parte più larga)
+  segs.forEach((seg, i) => {
+    const icon = SEG_ICONS[seg.type];
+    if (!icon) return;
+    const dist = R * 0.86;
+    const chord = 2 * dist * Math.sin(aps / 2);            // larghezza dello spicchio a quella distanza
+    const fs = Math.min(15, Math.round(chord * 0.6));
+    g.save();
+    g.rotate(-Math.PI / 2 + i * aps + aps / 2);
+    g.translate(dist, 0);
+    g.rotate(Math.PI / 2);                                 // dritta quando lo spicchio è sotto il puntatore
+    g.font = `900 ${fs}px ${ICON_FONT}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = iconColor(seg.color);
+    g.fillText(icon, 0, 0, chord * 0.85);
     g.restore();
   });
 

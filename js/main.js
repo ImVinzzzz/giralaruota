@@ -3,7 +3,7 @@ import { G } from './state.js';
 import { VOWELS } from './constants.js';
 import { loadSave } from './storage.js';
 import { initAudio, getAudioPrefs, setMuted, setVolume } from './audio.js';
-import { initWheel, refreshWheel } from './wheel.js';
+import { initWheel, refreshWheel, loadWheelIcons } from './wheel.js';
 import * as ui from './ui.js';
 import * as game from './game.js';
 
@@ -93,9 +93,9 @@ async function init() {
   ui.updatePlayerInputs();
   game.drawInitialWheel();
 
-  // le etichette della ruota usano i font: appena sono pronti si ridisegna
+  // etichette e icone della ruota usano i font: appena sono pronti si ridisegna
   if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('700 13px Oswald'), document.fonts.load('400 13px "Bebas Neue"')])
+    Promise.all([document.fonts.load('700 13px Oswald'), document.fonts.load('400 13px "Bebas Neue"'), loadWheelIcons()])
       .then(() => {
         const b = G.boards[G.curBoard];
         if (b) refreshWheel(G.wheelAngle, b.wheel);
