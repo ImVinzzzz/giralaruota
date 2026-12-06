@@ -51,6 +51,7 @@ Le **consonanti** si possono chiamare anche con la tastiera del dispositivo, dop
 
 * **Interfaccia Grafica Premium**: Design moderno con font dedicati (*Bebas Neue*, *Oswald*, ospitati in locale), layout responsive a 3 colonne durante la partita e transizioni animate fluide.
 * **Ruota Interattiva**: HTML5 Canvas con fisica di rallentamento realistica, disegnata una volta su un canvas nascosto e ruotata a ogni frame (fluida e **nitida anche su schermi HiDPI/4K**).
+* **Icone sugli spicchi speciali**: vicino al bordo esterno compaiono il teschio (*Perde tutto*), le due persone con le frecce (*Passamano*) e **×2** (*Raddoppia*), le stesse icone dei popup. Sono scure sugli spicchi chiari e bianche su quelli scuri; si cambiano in `SEG_ICONS` in `js/wheel.js`.
 * **Timer di turno a due fasi**: 45 s per scegliere, 30 s per la consonante, con passaggio automatico della mano.
 * **Popup Soluzione non invasivo**: finestra compatta ancorata in basso, senza sfocatura dello sfondo, con **ANNULLA**; il tabellone resta sempre visibile.
 * **Salvataggio e ripresa della partita**: lo stato (giocatori, manche, punteggi, lettere chiamate) viene salvato nel browser (`localStorage`) a ogni mano; dopo un refresh o una chiusura accidentale, dalla schermata iniziale compare **«Riprendi partita»**.
@@ -147,6 +148,9 @@ Ogni file ha **5 tabelloni** e una ruota da 24 spicchi, con un solo spicchio mas
 | Natale | `Natale1.json` | 1.000 → 3.000 (passi da 500) |
 | Natale | `Natale2.json` | 1.000 → 5.000 (passi da 1.000) |
 | Natale | `Natale3.json` | 1.000 → 4.000 (1.000, 1.500, 2.000, 3.000, 4.000) |
+| True crime | `TrueCrime1.json` | 1.000 → 3.000 (passi da 500) |
+| True crime | `TrueCrime2.json` | 1.000 → 5.000 (passi da 1.000) |
+| True crime | `TrueCrime3.json` | 1.000 → 4.000 (1.000, 1.500, 2.000, 3.000, 4.000) |
 
 Le soluzioni non sono riportate qui, per non rovinare il gioco: si leggono nei file JSON in `datas/`.
 
