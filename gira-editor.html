@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Editor Tabelloni - Gira la Ruota</title>
   <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="fontawesome/css/solid.min.css">
   <style>
     :root {
       --oro: #FFD700;
@@ -68,6 +70,21 @@
     .sezione-setup label {
       font-size: 1.2rem;
       letter-spacing: 1px;
+    }
+
+    .sezione-carica {
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .sezione-carica .pulsante-azione {
+      font-size: 1.1rem;
+      padding: 6px 20px;
+    }
+
+    #errore-caricamento {
+      margin-bottom: 20px;
+      text-align: center;
     }
 
     .selettore {
@@ -420,6 +437,17 @@
   <div class="contenitore">
     <h1>EDITOR TABELLONI - GIRA LA RUOTA</h1>
 
+    <div class="sezione-setup sezione-carica">
+      <label for="selettore-partita">Partita già pronta:</label>
+      <select id="selettore-partita" class="selettore" disabled>
+        <option value="">— scegli una partita —</option>
+      </select>
+      <button type="button" class="pulsante-azione pulsante-secondario" id="btn-carica" disabled>
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Carica
+      </button>
+    </div>
+    <div class="avviso-errore" id="errore-caricamento" role="alert"></div>
+
     <div class="sezione-setup">
       <label for="selettore-tabelloni">Numero di Tabelloni:</label>
       <select id="selettore-tabelloni" class="selettore">
@@ -496,7 +524,7 @@
 
         <div class="sezione-ruota">
           <div class="ruota-titolo-riga">
-            <div class="ruota-titolo">Spicchi della Ruota (24 totali)</div>
+            <div class="ruota-titolo" id="titolo-ruota">Spicchi della Ruota (24 totali)</div>
             <button class="pulsante-azione pulsante-secondario" style="font-size: 0.9rem; padding: 4px 12px;"
               id="btn-mescola">
               Mescola Ruota
@@ -531,6 +559,7 @@
     let numeroTabelloni = 5;
     let indiceTabAttivo = 0;
     let datiTabelloni = [];
+    let modificheNonSalvate = false;
 
     // Colori associati a valori/tipi
     const COLORI = {
@@ -568,20 +597,25 @@
       return COLORI.valori[valore] || COLORI.massimo;
     }
 
+    // Tabellone vuoto con i valori di default
+    function creaTabelloneVuoto(indice) {
+      return {
+        id: indice + 1,
+        topic: "",
+        phrase: "",
+        perdeCount: 2,
+        passaCount: 2,
+        raddoppiaCount: 1,
+        maxScore: 1000,
+        wheel: generaSlicesBilanciate(2, 2, 1, 1000)
+      };
+    }
+
     // Inizializza i dati dei tabelloni con valori di default
     function inizializzaDati() {
       datiTabelloni = [];
       for (let i = 0; i < 10; i++) {
-        datiTabelloni.push({
-          id: i + 1,
-          topic: "",
-          phrase: "",
-          perdeCount: 2,
-          passaCount: 2,
-          raddoppiaCount: 1,
-          maxScore: 1000,
-          wheel: generaSlicesBilanciate(2, 2, 1, 1000)
-        });
+        datiTabelloni.push(creaTabelloneVuoto(i));
       }
       // Esempio per il primo tabellone
       datiTabelloni[0].topic = "15 OTTOBRE 1815";
@@ -873,6 +907,7 @@
       }
 
       // 2. Ruota
+      document.getElementById("titolo-ruota").textContent = "Spicchi della Ruota (" + dati.wheel.length + " totali)";
       const contenitoreSpicchi = document.getElementById("contenitore-spicchi");
       contenitoreSpicchi.innerHTML = "";
 
@@ -955,11 +990,136 @@
       }, 2000);
     }
 
+    // ── Caricamento delle partite pronte (datas/index.json) ──
+
+    function mostraErroreCaricamento(messaggio) {
+      const avviso = document.getElementById("errore-caricamento");
+      avviso.textContent = messaggio;
+      avviso.style.display = messaggio ? "block" : "none";
+    }
+
+    async function leggiJSON(percorso) {
+      const risposta = await fetch(percorso, { cache: "no-cache" });
+      if (!risposta.ok) {
+        throw new Error("HTTP " + risposta.status);
+      }
+      return risposta.json();
+    }
+
+    async function popolaElencoPartite() {
+      const selettore = document.getElementById("selettore-partita");
+      try {
+        const files = await leggiJSON("datas/index.json");
+        if (!Array.isArray(files) || files.length === 0) {
+          throw new Error("elenco vuoto");
+        }
+        files.sort().forEach(function (nome) {
+          selettore.add(new Option(nome.replace(/\.json$/i, ""), nome));
+        });
+        selettore.disabled = false;
+      } catch (errore) {
+        mostraErroreCaricamento(location.protocol === "file:"
+          ? "Per caricare le partite già pronte apri l'editor da un server locale (npm start), non con un doppio clic."
+          : "Elenco delle partite non disponibile (datas/index.json): " + errore.message);
+      }
+    }
+
+    // Converte un tabellone letto da file nel formato usato dall'editor.
+    // La ruota resta quella del file: i contatori dei campi si ricavano dai suoi spicchi.
+    function convertiTabellone(tabellone, indice) {
+      if (!tabellone || typeof tabellone.phrase !== "string" ||
+        !Array.isArray(tabellone.wheel) || tabellone.wheel.length === 0 ||
+        !tabellone.wheel.every(function (s) { return s && typeof s.type === "string"; })) {
+        throw new Error("tabellone " + (indice + 1) + " non valido");
+      }
+      const punteggi = tabellone.wheel
+        .filter(function (s) { return s.type === "score"; })
+        .map(function (s) { return Number(s.value) || 0; });
+      const massimo = punteggi.length ? Math.max.apply(null, punteggi) : 1000;
+      const conta = function (tipo) {
+        return tabellone.wheel.filter(function (s) { return s.type === tipo; }).length;
+      };
+
+      return {
+        id: tabellone.id || indice + 1,
+        topic: String(tabellone.topic || "").trim().toUpperCase(),
+        phrase: tabellone.phrase.trim().toUpperCase(),
+        perdeCount: conta("perdetutto"),
+        passaCount: conta("passamano"),
+        raddoppiaCount: conta("raddoppia"),
+        maxScore: massimo,
+        wheel: tabellone.wheel.map(function (s) {
+          return Object.assign({}, s, { color: s.color || ottieniColoreSpicchio(s.value, s.type, massimo) });
+        })
+      };
+    }
+
+    async function caricaPartita(nomeFile) {
+      if (modificheNonSalvate &&
+        !confirm("Le modifiche non ancora copiate o scaricate andranno perse. Caricare la partita?")) {
+        return;
+      }
+
+      const pulsante = document.getElementById("btn-carica");
+      pulsante.disabled = true;
+      mostraErroreCaricamento("");
+      try {
+        const contenuto = await leggiJSON("datas/" + encodeURIComponent(nomeFile));
+        if (!contenuto || !Array.isArray(contenuto.boards) || contenuto.boards.length === 0) {
+          throw new Error("nessun tabellone nel file");
+        }
+        // Si converte tutto prima di toccare lo stato: un file errato non cancella il lavoro in corso
+        const caricati = contenuto.boards.map(convertiTabellone);
+
+        numeroTabelloni = caricati.length;
+        indiceTabAttivo = 0;
+        datiTabelloni = caricati;
+        while (datiTabelloni.length < 10) {
+          datiTabelloni.push(creaTabelloneVuoto(datiTabelloni.length));
+        }
+
+        const selettore = document.getElementById("selettore-tabelloni");
+        for (let n = selettore.options.length + 1; n <= numeroTabelloni; n++) {
+          selettore.add(new Option(n, n));
+        }
+        selettore.value = String(numeroTabelloni);
+
+        const nomePartita = nomeFile.replace(/\.json$/i, "");
+        document.getElementById("input-nome-partita").value = nomePartita;
+        aggiornaTestoScarica();
+
+        renderizzaTab();
+        caricaDatiTabAttivo();
+        modificheNonSalvate = false;
+        mostraToast("Partita " + nomePartita + " caricata!");
+      } catch (errore) {
+        mostraErroreCaricamento("Impossibile caricare " + nomeFile + ": " + errore.message);
+      } finally {
+        pulsante.disabled = false;
+      }
+    }
+
+    // Aggiorna il testo del pulsante scarica in base al nome della partita
+    function aggiornaTestoScarica() {
+      const nomeFile = document.getElementById("input-nome-partita").value.trim() || "Partita";
+      document.getElementById("btn-scarica").textContent = "Scarica " + nomeFile + ".json";
+    }
+
     // Configura i listener degli eventi
     function configuraEventi() {
+      // Caricamento di una partita pronta
+      const selettorePartita = document.getElementById("selettore-partita");
+      selettorePartita.onchange = function () {
+        document.getElementById("btn-carica").disabled = !selettorePartita.value;
+      };
+      document.getElementById("btn-carica").onclick = function () {
+        caricaPartita(selettorePartita.value);
+      };
+
       // Cambio numero di tabelloni
       document.getElementById("selettore-tabelloni").onchange = function (e) {
         salvaDatiCorrenti();
+        modificheNonSalvate = true;
         numeroTabelloni = parseInt(e.target.value);
         if (indiceTabAttivo >= numeroTabelloni) {
           indiceTabAttivo = numeroTabelloni - 1;
@@ -972,6 +1132,7 @@
       const campi = ["input-materia", "input-frase", "input-perdetutto", "input-passamano", "input-raddoppia", "input-spicchio-massimo"];
       campi.forEach(function (id) {
         document.getElementById(id).oninput = function () {
+          modificheNonSalvate = true;
           salvaDatiCorrenti();
           aggiornaAnteprime();
         };
@@ -982,6 +1143,7 @@
         const dati = datiTabelloni[indiceTabAttivo];
         if (dati) {
           mescolaSenzaAdiacenti(dati.wheel);
+          modificheNonSalvate = true;
           aggiornaAnteprime();
         }
       };
@@ -991,6 +1153,7 @@
         const areaCodice = document.getElementById("area-json");
         areaCodice.select();
         document.execCommand("copy");
+        modificheNonSalvate = false;
         mostraToast("JSON copiato negli appunti!");
       };
 
@@ -1011,17 +1174,12 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        modificheNonSalvate = false;
         mostraToast("File scaricato correttamente!");
       };
 
       // Aggiornamento testo pulsante scarica
-      document.getElementById("input-nome-partita").oninput = function () {
-        let nomeFile = this.value.trim();
-        if (nomeFile === "") {
-          nomeFile = "Partita";
-        }
-        document.getElementById("btn-scarica").textContent = "Scarica " + nomeFile + ".json";
-      };
+      document.getElementById("input-nome-partita").oninput = aggiornaTestoScarica;
     }
 
     // Inizializzazione pagina
@@ -1030,6 +1188,7 @@
       renderizzaTab();
       caricaDatiTabAttivo();
       configuraEventi();
+      popolaElencoPartite();
     };
   </script>
 </body>
