@@ -3,7 +3,7 @@
     {
       "id": 1,
       "topic": "BABBO NATALE",
-      "phrase": "VIAGGIA SU UNA SLITTA TRAINATA DALLE RENNE",
+      "phrase": "VIAGGIA SULLA SLITTA TRAINATA DALLE SUE NOVE RENNE",
       "wheel": [
         {
           "label": "",
@@ -154,7 +154,7 @@
     {
       "id": 2,
       "topic": "IL PRESEPE",
-      "phrase": "SAN FRANCESCO LO ALLESTÌ A GRECCIO NEL 1223",
+      "phrase": "SAN FRANCESCO ALLESTÌ IL PRIMO A GRECCIO",
       "wheel": [
         {
           "label": "",
@@ -305,7 +305,7 @@
     {
       "id": 3,
       "topic": "IL PANETTONE",
-      "phrase": "DOLCE MILANESE CON UVETTA E CANDITI",
+      "phrase": "TRADIZIONALE DOLCE MILANESE CON UVETTA E CANDITI",
       "wheel": [
         {
           "label": "",
@@ -456,7 +456,7 @@
     {
       "id": 4,
       "topic": "I RE MAGI",
-      "phrase": "PORTARONO IN DONO ORO INCENSO E MIRRA",
+      "phrase": "I TRE SAPIENTI D’ORIENTE CHE PORTANO MIRRA ORO E INCENSO",
       "wheel": [
         {
           "label": "",
@@ -607,7 +607,7 @@
     {
       "id": 5,
       "topic": "L'ALBERO",
-      "phrase": "SI ADDOBBA CON PALLINE LUCI E UN BEL PUNTALE",
+      "phrase": "SI ADDOBBA CON PALLINE LUCI GHIRLANDE E UN BEL PUNTALE",
       "wheel": [
         {
           "label": "",

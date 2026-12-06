@@ -3,7 +3,7 @@
     {
       "id": 1,
       "topic": "FEDERICO FELLINI",
-      "phrase": "IL REGISTA DI RIMINI CHE GIRÒ LA DOLCE VITA",
+      "phrase": "IL REGISTA RIMINESE CHE DIRESSE LA DOLCE VITA",
       "wheel": [
         {
           "label": "",
@@ -154,7 +154,7 @@
     {
       "id": 2,
       "topic": "CHARLIE CHAPLIN",
-      "phrase": "CON BOMBETTA E BASTONE FU IL GRANDE VAGABONDO",
+      "phrase": "IL VAGABONDO CON BOMBETTA E BASTONE RE DEL CINEMA MUTO",
       "wheel": [
         {
           "label": "",
@@ -305,7 +305,7 @@
     {
       "id": 3,
       "topic": "TITANIC",
-      "phrase": "UN AMORE SBOCCIA A BORDO DEL TRANSATLANTICO",
+      "phrase": "UN GRANDE AMORE SBOCCIA A BORDO DEL TRANSATLANTICO",
       "wheel": [
         {
           "label": "",
@@ -455,7 +455,7 @@
     },
     {
       "id": 4,
-      "topic": "I PREMI OSCAR",
+      "topic": "OSCAR",
       "phrase": "LA STATUETTA DORATA PIÙ AMBITA DI HOLLYWOOD",
       "wheel": [
         {
@@ -607,7 +607,7 @@
     {
       "id": 5,
       "topic": "SERGIO LEONE",
-      "phrase": "MAESTRO DEL WESTERN CHE DIRESSE CLINT EASTWOOD",
+      "phrase": "IL MAESTRO DEL WESTERN CHE DIRESSE CLINT EASTWOOD",
       "wheel": [
         {
           "label": "",

@@ -2,8 +2,8 @@
   "boards": [
     {
       "id": 1,
-      "topic": "I FRATELLI LUMIÈRE",
-      "phrase": "NEL 1895 STUPIRONO PARIGI CON IL CINEMATOGRAFO",
+      "topic": "PARIGI 1895",
+      "phrase": "I DUE FRATELLI LUMIÈRE INVENTANO IL CINEMATOGRAFO",
       "wheel": [
         {
           "label": "",
@@ -153,8 +153,8 @@
     },
     {
       "id": 2,
-      "topic": "ROBERTO BENIGNI",
-      "phrase": "HA VINTO L'OSCAR CON LA VITA È BELLA",
+      "topic": "OSCAR 1999",
+      "phrase": "LO VINCE ROBERTO BENIGNI CON LA VITA È BELLA",
       "wheel": [
         {
           "label": "",
@@ -456,7 +456,7 @@
     {
       "id": 4,
       "topic": "ALFRED HITCHCOCK",
-      "phrase": "IL MAGO DEL BRIVIDO CHE APPARIVA NEI SUOI FILM",
+      "phrase": "IL MAGO DEL BRIVIDO CHE COMPARIVA NEI SUOI FILM",
       "wheel": [
         {
           "label": "",
@@ -607,7 +607,7 @@
     {
       "id": 5,
       "topic": "CINECITTÀ",
-      "phrase": "A ROMA SONO GLI STUDI DOVE SI GIRÒ BEN HUR",
+      "phrase": "GLI STUDI ROMANI DOVE WILLIAM WYLER GIRÒ BEN HUR",
       "wheel": [
         {
           "label": "",

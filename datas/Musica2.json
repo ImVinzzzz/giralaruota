@@ -3,7 +3,7 @@
     {
       "id": 1,
       "topic": "IL PIANOFORTE",
-      "phrase": "HA OTTANTOTTO TASTI TRA BIANCHI E NERI",
+      "phrase": "HA OTTANTOTTO TASTI MA SOLO TRENTASEI SONO QUELLI NERI",
       "wheel": [
         {
           "label": "",
@@ -154,7 +154,7 @@
     {
       "id": 2,
       "topic": "WOLFGANG AMADEUS MOZART",
-      "phrase": "ERA UN BAMBINO PRODIGIO NATO A SALISBURGO",
+      "phrase": "IL BAMBINO PRODIGIO GENIO MUSICALE DI SALISBURGO",
       "wheel": [
         {
           "label": "",
@@ -305,7 +305,7 @@
     {
       "id": 3,
       "topic": "DOMENICO MODUGNO",
-      "phrase": "CON LE BRACCIA APERTE CANTÒ NEL BLU DIPINTO DI BLU",
+      "phrase": "CANTÒ NEL BLU DIPINTO DI BLU CON LE BRACCIA APERTE",
       "wheel": [
         {
           "label": "",
@@ -456,7 +456,7 @@
     {
       "id": 4,
       "topic": "FREDDIE MERCURY",
-      "phrase": "LA VOCE DEI QUEEN ERA NATA A ZANZIBAR",
+      "phrase": "INDIMENTICATA VOCE DEI QUEEN NATO A ZANZIBAR",
       "wheel": [
         {
           "label": "",

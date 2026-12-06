@@ -3,7 +3,7 @@
     {
       "id": 1,
       "topic": "IL VESUVIO",
-      "phrase": "IL VULCANO DI NAPOLI CHE SEPPELLÌ POMPEI",
+      "phrase": "IL VULCANO CHE SEPPELLÌ POMPEI ED ERCOLANO",
       "wheel": [
         {
           "label": "",
@@ -154,7 +154,7 @@
     {
       "id": 2,
       "topic": "L'AUSTRALIA",
-      "phrase": "LA CASA DI CANGURI KOALA E ORNITORINCHI",
+      "phrase": "LA PATRIA DI CANGURI KOALA ORNITORINCHI E MARSUPIALI",
       "wheel": [
         {
           "label": "",
@@ -305,7 +305,7 @@
     {
       "id": 3,
       "topic": "IL SAHARA",
-      "phrase": "È IL PIÙ VASTO DESERTO CALDO DELLA TERRA",
+      "phrase": "IN AFRICA È IL PIÙ VASTO DESERTO CALDO DELLA TERRA",
       "wheel": [
         {
           "label": "",
@@ -456,7 +456,7 @@
     {
       "id": 4,
       "topic": "IL CANALE DI PANAMA",
-      "phrase": "UNISCE L'OCEANO ATLANTICO CON IL PACIFICO",
+      "phrase": "COLLEGA L'OCEANO ATLANTICO ED IL PACIFICO",
       "wheel": [
         {
           "label": "",
@@ -607,7 +607,7 @@
     {
       "id": 5,
       "topic": "IL BHUTAN",
-      "phrase": "REGNO DOVE SI MISURA LA FELICITÀ INTERNA LORDA",
+      "phrase": "REGNO IN CUI SI MISURA LA FELICITÀ INTERNA LORDA",
       "wheel": [
         {
           "label": "",
